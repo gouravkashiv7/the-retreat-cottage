@@ -6,6 +6,10 @@ import { ReservationProvider } from "@/app/_components/contexts/ReservationConte
 import { FramerProvider } from "./_components/contexts/FramerProvider";
 import NextAuthSessionProvider from "./_components/contexts/SessionProvider";
 import { Toaster } from "sonner";
+import Script from "next/script";
+import WhatsAppButton from "./_components/WhatsAppButton";
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 const josefin = Josefin_Sans({
   subsets: ["latin"],
@@ -15,8 +19,8 @@ const josefin = Josefin_Sans({
 
 export const metadata = {
   metadataBase: new URL("https://retreatcottage.in"),
-  alternates: {
-    canonical: "/",
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
   },
   title: {
     template: "%s | The Retreat Cottage",
@@ -74,9 +78,21 @@ export default function RootLayout({ children }) {
               </main>
             </div>
             <Footer />
+            <WhatsAppButton />
             <Toaster position="top-center" richColors />
           </FramerProvider>
         </NextAuthSessionProvider>
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

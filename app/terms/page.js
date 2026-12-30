@@ -1,4 +1,7 @@
 export const metadata = {
+  alternates: {
+    canonical: "/terms",
+  },
   title: "Terms of Service",
   description:
     "Terms of Service for The Retreat Cottage — a luxury homestay near Dharampur, Himachal Pradesh.",

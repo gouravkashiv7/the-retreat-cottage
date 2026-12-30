@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ChevronRight, MapPin, Compass, Sparkles, Navigation } from "lucide-react";
 
 export const metadata = {
+  alternates: {
+    canonical: "/guides",
+  },
   title: "Local Travel Guides | Explore Kasauli & Solan | The Retreat Cottage",
   description:
     "Discover the best of Himachal Pradesh with our curated travel guides. Explore Kasauli's colonial charm and Solan's spiritual wonders.",

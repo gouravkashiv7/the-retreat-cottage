@@ -15,6 +15,9 @@ import { getComments } from "@/app/_lib/blog-actions";
 import { getAdminUser } from "@/app/_lib/data-service";
 
 export const metadata = {
+  alternates: {
+    canonical: "/guides/kasauli",
+  },
   title: "10 Best Places to Visit in Kasauli | Complete Sightseeing Guide",
   description:
     "Planning a trip to Kasauli? Discover top sightseeing spots like Manki Point, Gilbert Trail, and Sunset Point. Expert travel tips from The Retreat Cottage.",

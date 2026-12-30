@@ -21,7 +21,8 @@ export async function generateMetadata({ params }) {
     retreat = await getCabin(id);
   }
 
-  const title = `${type.charAt(0).toUpperCase() + type.slice(1)} ${retreat.name}`;
+  const name = `${type.charAt(0).toUpperCase() + type.slice(1)} ${retreat.name}`;
+  const title = `${name} – Pure Veg Homestay near Kasauli`;
   const description = retreat.description?.substring(0, 150) + "...";
 
   return {

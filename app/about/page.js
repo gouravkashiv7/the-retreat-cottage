@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   MapPin,
-  Star,
   Mountain,
   Trees,
   Sparkles,
@@ -19,13 +18,14 @@ import {
   Wind,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import GoogleReviews from "@/app/_components/GoogleReviews";
+import { getGoogleReviews } from "@/app/_lib/google-reviews";
 
 import {
   FadeUp,
   StaggerGrid,
   ScaleIn,
   FeatureCard,
-  ReviewCard,
 } from "@/app/_components/about/AboutAnimations";
 
 export const revalidate = 1727800;
@@ -37,30 +37,6 @@ export const metadata = {
     canonical: "/about",
   },
 };
-
-const googleReviews = [
-  {
-    id: 1,
-    author: "Rahul Sharma",
-    rating: 5,
-    text: "Absolutely stunning location! The villa is even better than the pictures. Perfect getaway from Delhi with amazing mountain views.",
-    date: "2 weeks ago",
-  },
-  {
-    id: 2,
-    author: "Priya Patel",
-    rating: 5,
-    text: "The hospitality was exceptional. The homemade vegetarian food was delicious and the rooms were spotless. Will definitely return!",
-    date: "1 month ago",
-  },
-  {
-    id: 3,
-    author: "Ankit Verma",
-    rating: 5,
-    text: "Great property with amazing architecture. Loved the bonfire sessions in the evening. Perfect for family gatherings.",
-    date: "3 weeks ago",
-  },
-];
 
 const features = [
   {
@@ -112,7 +88,9 @@ const features = [
   },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const reviews = await getGoogleReviews();
+
   return (
     <div className="space-y-32 md:space-y-48 pb-20">
       {/* ─── Hero Heading ─── */}
@@ -445,35 +423,7 @@ export default function Page() {
       </section>
 
       {/* ─── Reviews Section ─── */}
-      <section className="max-w-7xl mx-auto px-4">
-        <FadeUp className="text-center mb-16">
-          <span className="text-accent-500 font-bold tracking-[0.3em] uppercase text-xs block mb-4">
-            Guest Testimonials
-          </span>
-          <h2 className="text-4xl md:text-5xl text-white font-medium mb-6">
-            Cherished <span className="italic">Memories</span>
-          </h2>
-          <div className="flex items-center justify-center gap-3">
-            <div className="flex gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="h-5 w-5 text-accent-400 fill-accent-400"
-                />
-              ))}
-            </div>
-            <span className="text-primary-300 font-light">
-              Truly Exceptional Experience (5.0 on Google)
-            </span>
-          </div>
-        </FadeUp>
-
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {googleReviews.map((review) => (
-            <ReviewCard key={review.id} review={review} />
-          ))}
-        </StaggerGrid>
-      </section>
+      {reviews && <GoogleReviews data={reviews} />}
 
       {/* ─── CTA Section ─── */}
       <section className="max-w-7xl mx-auto px-4">

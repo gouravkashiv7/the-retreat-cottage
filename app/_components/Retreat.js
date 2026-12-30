@@ -18,9 +18,9 @@ function Retreat({ retreat, type }) {
       </div>
 
       <div className="order-2">
-        <h3 className="text-accent-100 font-black text-3xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 text-center lg:text-left bg-primary-950 lg:bg-transparent p-3 sm:p-4 lg:p-0 -mx-3 sm:-mx-4 lg:mx-0">
+        <h1 className="text-accent-100 font-black text-3xl sm:text-4xl lg:text-6xl mb-4 sm:mb-6 text-center lg:text-left bg-primary-950 lg:bg-transparent p-3 sm:p-4 lg:p-0 -mx-3 sm:-mx-4 lg:mx-0">
           {type.charAt(0).toUpperCase() + type.slice(1)} {name}
-        </h3>
+        </h1>
 
         <p className="text-sm sm:text-base lg:text-lg text-primary-300 mb-6 lg:mb-10 text-center lg:text-left">
           <TextExpander>{description}</TextExpander>

@@ -1,6 +1,9 @@
 import BookingLayout from "../_components/booking/BookingLayout";
 
 export const metadata = {
+  alternates: {
+    canonical: "/refund-policy",
+  },
   title: "Refund & Cancellation Policy",
 };
 

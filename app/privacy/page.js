@@ -1,4 +1,7 @@
 export const metadata = {
+  alternates: {
+    canonical: "/privacy",
+  },
   title: "Privacy Policy",
   description:
     "Privacy Policy for The Retreat Cottage — a luxury homestay near Dharampur, Himachal Pradesh.",

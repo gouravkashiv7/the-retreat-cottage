@@ -18,6 +18,9 @@ import {
 import BookingLayout from "../_components/booking/BookingLayout";
 
 export const metadata = {
+  alternates: {
+    canonical: "/host",
+  },
   title: "Meet Your Host | Balvinder Kashiv | The Retreat Cottage",
   description: "Learn about the heart behind The Retreat Cottage. Meet Balvinder Kashiv, a retired Indian Army JCO with 28+ years of dedicated service.",
 };

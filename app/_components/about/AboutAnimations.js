@@ -89,7 +89,7 @@ export function ReviewCard({ review }) {
       className="bg-primary-900/60 backdrop-blur-sm border border-white/5 p-6 rounded-2xl hover:border-accent-400/20 transition-colors duration-300 flex flex-col gap-4"
     >
       <div className="flex gap-0.5">
-        {[...Array(5)].map((_, i) => (
+        {[...Array(review.rating)].map((_, i) => (
           <span key={i} className="text-yellow-400 text-sm">
             ★
           </span>

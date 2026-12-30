@@ -13,6 +13,7 @@ export default async function sitemap() {
     "/privacy",
     "/refund-policy",
     "/feedback",
+    "/host",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -49,26 +50,11 @@ export default async function sitemap() {
       priority: 0.7,
     }));
 
-    // Common combos (Max 12 adults as per user feedback)
-    const commonGuestCounts = [4, 5, 6, 7, 8, 9, 10, 11, 12];
-    const comboRoutes = [];
-    for (const guestCount of commonGuestCounts) {
-      for (let optionNumber = 1; optionNumber <= 3; optionNumber++) {
-        comboRoutes.push({
-          url: `${baseUrl}/combo/combo-${optionNumber}-${guestCount}guests`,
-          lastModified: new Date(),
-          changeFrequency: "weekly",
-          priority: 0.5,
-        });
-      }
-    }
-
     return [
       ...staticRoutes,
       ...cabinRoutes,
       ...roomRoutes,
       ...guideRoutes,
-      ...comboRoutes,
     ];
   } catch (error) {
     console.error("Sitemap generation error:", error);
