@@ -16,7 +16,7 @@ function DatePicker({
     onSelect,
     selected: range,
     startMonth: new Date(),
-    endMonth: new Date(2026, 11),
+    endMonth: new Date(new Date().getFullYear() + 1, 11),
     disabled: isDateDisabled,
     captionLayout: "dropdown",
     style: {
