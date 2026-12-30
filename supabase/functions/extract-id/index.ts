@@ -4,8 +4,31 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+// Guests' ID photos come here from the guest website's server, which sends
+// the project's service key. The public key is not enough, because anyone can
+// read it and run up the AI bill.
+async function isOurServer(req: Request): Promise<boolean> {
+  const key = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
+  if (!key) return false;
+  if (key === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return true;
+
+  // Any other key counts only if the project accepts it for admin work
+  const res = await fetch(
+    `${Deno.env.get("SUPABASE_URL")}/auth/v1/admin/users?per_page=1`,
+    { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+  );
+  return res.ok;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  if (!(await isOurServer(req))) {
+    return new Response(JSON.stringify({ error: "Not authorized" }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 403,
+    });
+  }
 
   try {
     const body = await req.json();

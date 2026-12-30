@@ -320,16 +320,20 @@ export async function extractIdDetailsAction(images) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.SUPABASE_KEY}`,
+        // The function only accepts this site's server, not the public key
+        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
       },
       body: JSON.stringify({ images }),
     });
 
     if (!response.ok) {
       const errText = await response.text();
-      console.error("AI Service Error:", errText);
+      console.error("AI Service Error:", response.status, errText);
+      // 400 means the document could not be read; anything else is our side
       throw new Error(
-        "AI Service failed to read the document. Please try a clearer photo.",
+        response.status === 400
+          ? "AI Service failed to read the document. Please try a clearer photo."
+          : "ID scanning is unavailable right now. Please type in your details.",
       );
     }
 
