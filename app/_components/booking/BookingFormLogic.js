@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { isAlreadyBooked } from "../PackageDateSelector/utils/dateValidation";
+import { blocksGuest } from "@/app/_lib/booking-rules";
 
 export default function useBookingFormLogic({
   range,
@@ -11,6 +12,7 @@ export default function useBookingFormLogic({
   retreats,
   bookedDates,
   packageName,
+  guestId,
 }) {
   const { extraGuestPrice, minBookingLength, maxBookingLength } = settings;
   const {
@@ -75,7 +77,9 @@ export default function useBookingFormLogic({
     if (isValid && retreats && bookedDates.length > 0) {
       // Filter bookedDates to only include relevant units for this package
       const retreatIds = retreats.map(r => r.id);
-      const relevantBookings = bookedDates.filter(b => retreatIds.includes(b.retreatId));
+      const relevantBookings = bookedDates.filter(
+        (b) => retreatIds.includes(b.retreatId) && blocksGuest(b, guestId),
+      );
       
       if (isAlreadyBooked({ from: startDate, to: endDate }, relevantBookings)) {
         isValid = false;
@@ -84,7 +88,7 @@ export default function useBookingFormLogic({
     }
 
     return { isValid, message, nights };
-  }, [checkInDate, checkOutDate, minBookingLength, maxBookingLength, retreats, bookedDates]);
+  }, [checkInDate, checkOutDate, minBookingLength, maxBookingLength, retreats, bookedDates, guestId]);
 
   // Calculate dynamic pricing
   const dynamicPricing = useMemo(() => {

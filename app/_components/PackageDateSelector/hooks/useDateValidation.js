@@ -12,7 +12,7 @@ export function useDateValidation(bookedDates, range, setRange, resetRange) {
     (selectedRange) => {
       // Allow clearing selection
       if (!selectedRange) {
-        setRange(selectedRange);
+        resetRange();
         return;
       }
 

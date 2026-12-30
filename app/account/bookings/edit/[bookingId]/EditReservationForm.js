@@ -32,6 +32,10 @@ export default function EditReservationForm({ bookingId, initialData }) {
   const accommodationPrice =
     (initialTotalPrice || 0) - (initialExtrasPrice || 0);
 
+  // The server refuses this too
+  const breakfastLocked =
+    initialHasBreakfast && ["checked-in", "checked-out"].includes(status);
+
   // Status color mapping
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -94,6 +98,7 @@ export default function EditReservationForm({ bookingId, initialData }) {
               type="checkbox"
               checked={hasBreakfast}
               onChange={(e) => setHasBreakfast(e.target.checked)}
+              disabled={breakfastLocked}
               className="w-5 h-5 text-accent-500 bg-primary-200 border-primary-300 rounded focus:ring-accent-500 focus:ring-2"
             />
             <span className="text-primary-300">
@@ -103,6 +108,11 @@ export default function EditReservationForm({ bookingId, initialData }) {
               </span>
             </span>
           </label>
+          {breakfastLocked && (
+            <p className="text-sm text-primary-400">
+              Breakfast cannot be removed after check-in.
+            </p>
+          )}
           <p className="text-sm text-primary-400">
             Includes continental breakfast with fresh fruits, pastries, and
             beverages

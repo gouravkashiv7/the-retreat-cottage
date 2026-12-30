@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { format, parseISO } from "date-fns";
 import { useReservation } from "../contexts/ReservationContext";
 import BookingFormLogic from "./BookingFormLogic";
 import BookingFormElements from "./BookingFormElements";
@@ -17,6 +18,7 @@ export default function BookingForm({
   retreats = [],
   bookedDates = [],
   guest = null,
+  guestId,
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -44,8 +46,8 @@ export default function BookingForm({
 
       if (startDate || endDate) {
         setRange({
-          from: startDate ? new Date(startDate) : undefined,
-          to: endDate ? new Date(endDate) : undefined,
+          from: startDate ? parseISO(startDate) : undefined,
+          to: endDate ? parseISO(endDate) : undefined,
         });
       }
       if (guests) updateGuests(parseInt(guests));
@@ -56,10 +58,10 @@ export default function BookingForm({
     const params = new URLSearchParams(searchParams);
 
     if (range.from)
-      params.set("startDate", range.from.toISOString().split("T")[0]);
+      params.set("startDate", format(range.from, "yyyy-MM-dd"));
     else params.delete("startDate");
 
-    if (range.to) params.set("endDate", range.to.toISOString().split("T")[0]);
+    if (range.to) params.set("endDate", format(range.to, "yyyy-MM-dd"));
     else params.delete("endDate");
 
     params.set("guests", numGuests.toString());
@@ -87,6 +89,7 @@ export default function BookingForm({
     retreats,
     bookedDates,
     packageName,
+    guestId,
   });
 
   const hasDates = !!(range.from && range.to);
@@ -213,7 +216,7 @@ export default function BookingForm({
                   ₹{dynamicPricing.totalPrice * nights}
                 </p>
               )}
-              <p className="text-xs text-primary-500 uppercase tracking-widest mt-1">
+              <p className="text-xs text-primary-400 uppercase tracking-widest mt-1">
                 {hasDates
                   ? `for ${nights} ${nights === 1 ? "night" : "nights"}`
                   : "per night"}

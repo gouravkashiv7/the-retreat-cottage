@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  BookingError,
+  blocksGuest,
   breakfastUpdate,
+  canCancel,
   hasStayConflict,
   orderLines,
   quoteStay,
@@ -211,4 +214,39 @@ test("a stay must respect the minimum and maximum length", () => {
 
 test("a date with an unusual year is not a valid day", () => {
   assert.equal(toStayDay("+012027-01-01T00:00:00Z"), null);
+});
+
+test("another guest's unconfirmed request does not block a guest", () => {
+  const request = { status: "unconfirmed", guestId: 7 };
+  assert.equal(blocksGuest(request, 8), false);
+  assert.equal(blocksGuest(request, undefined), false);
+  assert.equal(blocksGuest(request, 7), true);
+  assert.equal(blocksGuest({ status: "confirmed", guestId: 7 }, 8), true);
+});
+
+test("breakfast cannot be removed once the guest has checked in", () => {
+  for (const status of ["checked-in", "checked-out"]) {
+    const booking = {
+      status,
+      numGuests: 2,
+      hasBreakfast: true,
+      extrasPrice: 450,
+      totalPrice: 8550,
+    };
+    assert.throws(() => breakfastUpdate(booking, false, 225), BookingError);
+    assert.deepEqual(breakfastUpdate(booking, true, 225), {});
+  }
+});
+
+test("a stay can be cancelled only before check-in and over 7 days ahead", () => {
+  const today = "2027-03-01";
+  const booking = { status: "confirmed", startDate: "2027-03-09" };
+  assert.equal(canCancel(booking, today), true);
+  assert.equal(canCancel({ ...booking, status: "unconfirmed" }, today), true);
+  assert.equal(
+    canCancel({ ...booking, startDate: "2027-03-08" }, today),
+    false,
+  );
+  assert.equal(canCancel({ ...booking, status: "checked-in" }, today), false);
+  assert.equal(canCancel({ ...booking, status: "checked-out" }, today), false);
 });

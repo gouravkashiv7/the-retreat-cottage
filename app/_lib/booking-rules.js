@@ -31,19 +31,22 @@ function nightsBetween(startDay, endDay) {
   return Math.round((Date.parse(endDay) - Date.parse(startDay)) / DAY_MS);
 }
 
-// Same rule as the date pickers: a request that is still unconfirmed only
-// blocks the guest who made it.
+// A request that is still unconfirmed only blocks the guest who made it.
+export function blocksGuest(booking, guestId) {
+  return (
+    ["confirmed", "checked-in", "blocked"].includes(booking.status) ||
+    (booking.status === "unconfirmed" &&
+      guestId != null &&
+      String(booking.guestId) === String(guestId))
+  );
+}
+
 export function hasStayConflict(bookings, startDate, endDate, guestId) {
   const start = toStayDay(startDate);
   const end = toStayDay(endDate);
 
   return bookings.some((booking) => {
-    const blocks =
-      ["confirmed", "checked-in", "blocked"].includes(booking.status) ||
-      (booking.status === "unconfirmed" &&
-        guestId != null &&
-        String(booking.guestId) === String(guestId));
-    if (!blocks) return false;
+    if (!blocksGuest(booking, guestId)) return false;
 
     const bookedStart = toStayDay(booking.startDate);
     const bookedEnd = toStayDay(booking.endDate);
@@ -119,9 +122,25 @@ export function quoteStay({
   };
 }
 
+function hasCheckedIn(booking) {
+  return ["checked-in", "checked-out"].includes(booking.status);
+}
+
+// Same rule as the Cancel button: more than 7 days before check-in.
+export function canCancel(booking, today) {
+  if (hasCheckedIn(booking)) return false;
+  const start = toStayDay(booking.startDate);
+  return Boolean(start) && nightsBetween(today, start) > 7;
+}
+
 // The fields to save when a guest adds or removes breakfast.
 export function breakfastUpdate(booking, wantsBreakfast, breakfastPrice) {
   if (Boolean(booking.hasBreakfast) === wantsBreakfast) return {};
+  if (!wantsBreakfast && hasCheckedIn(booking)) {
+    throw new BookingError(
+      "Breakfast cannot be removed after check-in. Please ask our staff.",
+    );
+  }
   const extrasPrice = wantsBreakfast
     ? booking.numGuests * booking.numNights * breakfastPrice
     : 0;

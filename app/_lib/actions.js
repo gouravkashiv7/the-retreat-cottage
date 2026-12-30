@@ -12,7 +12,13 @@ import {
 } from "./data-service";
 
 import { getRetreatType, sanitizeObservations } from "./booking-helpers";
-import { BookingError, breakfastUpdate, orderLines } from "./booking-rules";
+import {
+  BookingError,
+  breakfastUpdate,
+  canCancel,
+  orderLines,
+  toStayDay,
+} from "./booking-rules";
 import { createStayRequest } from "./stay-request";
 
 export async function updateGuestPhone(phone) {
@@ -99,6 +105,10 @@ export async function deleteReservation(bookingId) {
 
   if (!guestBookingIds.includes(bookingId))
     throw new Error("You are not allowed to delete this booking");
+
+  const booking = guestBookings.find((booking) => booking.id === bookingId);
+  if (!canCancel(booking, toStayDay(new Date())))
+    throw new Error("This booking can no longer be cancelled");
   // First delete related records from junction tables
   const { error: cabinsError } = await supabase
     .from("booking_cabins")
@@ -335,6 +345,16 @@ export async function placeOrderAction(bookingId, items) {
   if (!session) throw new Error("You must be Logged In!!");
 
   const guestId = session.user.guestId;
+
+  // Orders only go on the stay this guest is checked in to
+  const checkedInBooking = await getCheckedInBooking(guestId);
+  if (!checkedInBooking || checkedInBooking.id !== Number(bookingId)) {
+    return {
+      success: false,
+      message: "You can order food once you have checked in.",
+    };
+  }
+  bookingId = checkedInBooking.id;
 
   let pricedOrder;
   try {
