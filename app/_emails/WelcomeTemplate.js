@@ -81,7 +81,7 @@ export function getWelcomeEmailTemplate(name) {
               <li>Check availability in real-time</li>
               <li>Manage your upcoming mountain retreats</li>
             </ul>
-            <a href="https://retreatcottage.in/retreats" class="button">Book Your First Retreat</a>
+            <a href="https://www.retreatcottage.in/retreats" class="button">Book Your First Retreat</a>
             <p style="margin-top: 30px;">If you have any questions or need assistance planning your stay, simply reply to this email or call us at <span class="highlight">+91 99060 39157</span>.</p>
             <p>Warmly,<br>The Retreat Cottage Team</p>
           </div>
@@ -100,7 +100,7 @@ We're absolutely delighted to have you join our community of nature lovers and m
 
 At The Retreat Cottage, we believe in the harmony of nature and mountain luxury. Your journey to serenity in Dharampur starts right here.
 
-Explore our retreats and book your stay at: https://retreatcottage.in/retreats
+Explore our retreats and book your stay at: https://www.retreatcottage.in/retreats
 
 If you have any questions, feel free to reply to this email or call us at +91 99060 39157.
 

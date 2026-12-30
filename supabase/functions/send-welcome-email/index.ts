@@ -170,7 +170,7 @@ serve(async (req) => {
             </div>
 
             <div class="cta-container">
-                <a href="https://retreatcottage.in/login" class="btn">Access Dashboard</a>
+                <a href="https://www.retreatcottage.in/login" class="btn">Access Dashboard</a>
             </div>
 
             <div class="activities">

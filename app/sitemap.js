@@ -2,7 +2,7 @@ import { getCabins, getRooms } from "@/app/_lib/data-service";
 import { landingPages } from "@/app/_lib/landing-pages";
 
 export default async function sitemap() {
-  const baseUrl = "https://retreatcottage.in";
+  const baseUrl = "https://www.retreatcottage.in";
 
   // Static routes (Removed /login to resolve robots.txt conflict)
   const staticRoutes = [

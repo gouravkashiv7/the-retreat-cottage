@@ -74,9 +74,9 @@ export default function Home({ reviews }) {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     name: "The Retreat Cottage",
-    image: "https://retreatcottage.in/retreat.webp",
+    image: "https://www.retreatcottage.in/retreat.webp",
     description: "A luxury Pure Veg homestay near Kasauli. Offering a private 5-bedroom villa experience for up to 12 adults, with a maximum capacity of 15 guests.",
-    url: "https://retreatcottage.in",
+    url: "https://www.retreatcottage.in",
     telephone: "+919906039157",
     priceRange: "$$",
     address: {
@@ -172,7 +172,7 @@ export default function Home({ reviews }) {
     "@type": "WebSite",
     name: "The Retreat Cottage",
     alternateName: "Retreat Cottage",
-    url: "https://retreatcottage.in/",
+    url: "https://www.retreatcottage.in/",
   };
 
   const [shuffledFaqs, setShuffledFaqs] = useState(faqData);

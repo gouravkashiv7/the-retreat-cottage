@@ -18,7 +18,7 @@ const josefin = Josefin_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://retreatcottage.in"),
+  metadataBase: new URL("https://www.retreatcottage.in"),
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
@@ -42,7 +42,7 @@ export const metadata = {
     title: "The Retreat Cottage | Bonfire & Pure Veg Luxury Homestay",
     description:
       "Private 5-bedroom villa for up to 15 guests total. Enjoy Bonfire, Karaoke, and Pet-Friendly stays near Kasauli.",
-    url: "https://retreatcottage.in",
+    url: "https://www.retreatcottage.in",
     siteName: "The Retreat Cottage",
     images: [
       {

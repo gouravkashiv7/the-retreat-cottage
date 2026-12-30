@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = "https://retreatcottage.in";
+  const baseUrl = "https://www.retreatcottage.in";
 
   return {
     rules: [

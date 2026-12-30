@@ -37,7 +37,7 @@ export const metadata = {
     title: "The Ultimate Kasauli Sightseeing Guide | The Retreat Cottage",
     description:
       "Explore the best of Kasauli: from ancient temples to scenic nature trails. Get local pro-tips for your visit.",
-    url: "https://retreatcottage.in/guides/kasauli",
+    url: "https://www.retreatcottage.in/guides/kasauli",
     siteName: "The Retreat Cottage",
     images: [
       {

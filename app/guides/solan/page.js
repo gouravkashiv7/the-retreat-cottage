@@ -37,7 +37,7 @@ export const metadata = {
     title: "Discover Solan's Hidden Gems | The Retreat Cottage Guide",
     description:
       "Your local destination guide to Solan's spiritual and historic landmarks. Get local insights from The Retreat Cottage.",
-    url: "https://retreatcottage.in/guides/solan",
+    url: "https://www.retreatcottage.in/guides/solan",
     siteName: "The Retreat Cottage",
     images: [
       {
