@@ -21,7 +21,7 @@ function LoginMessage() {
         href="https://wa.me/919906039157?text=Hi%2C%20I%20would%20like%20to%20book%20a%20stay%20at%20The%20Retreat%20Cottage"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline text-accent-500 hover:text-accent-400 transition-colors"
+        className="underline text-accent-400 hover:text-accent-300 transition-colors"
       >
         Or book on WhatsApp
       </a>

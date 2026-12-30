@@ -442,7 +442,7 @@ export default async function Page() {
                   Himalayan Paradise
                 </span>
               </h2>
-              <p className="text-primary-900/80 text-xl font-medium mb-12 max-w-2xl mx-auto">
+              <p className="text-primary-900 text-xl font-medium mb-12 max-w-2xl mx-auto">
                 Limited dates available for the upcoming season. Reserve your
                 haven of peace today and experience nature like never before.
               </p>

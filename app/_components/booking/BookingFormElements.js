@@ -58,7 +58,7 @@ function PhoneModal({ isOpen, onClose, onSave }) {
       >
         <div className="h-1 bg-linear-to-r from-accent-600 via-accent-400 to-accent-600" />
         <div className="p-6 sm:p-8">
-          <button onClick={onClose} className="absolute top-4 right-4 text-primary-500 hover:text-primary-300">
+          <button onClick={onClose} className="absolute top-4 right-4 text-primary-400 hover:text-primary-300">
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-3 mb-6">
@@ -72,7 +72,7 @@ function PhoneModal({ isOpen, onClose, onSave }) {
           </div>
           <div className="space-y-4">
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-500 text-sm font-medium">+91</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400 text-sm font-medium">+91</span>
               <input
                 type="tel"
                 value={phone}
@@ -112,7 +112,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
       >
         <div className="h-1.5 bg-linear-to-r from-accent-600 via-accent-300 to-accent-600" />
         <div className="p-6 sm:p-10">
-          <button onClick={onClose} className="absolute top-4 right-4 text-primary-500 hover:text-primary-300">
+          <button onClick={onClose} className="absolute top-4 right-4 text-primary-400 hover:text-primary-300">
             <X className="w-5 h-5" />
           </button>
           
@@ -125,7 +125,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Home className="w-5 h-5 text-accent-400" />
               </div>
               <div className="flex-1">
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest">Selected Package</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-widest">Selected Package</p>
                 <p className="text-primary-100 font-bold text-lg">{details.packageName}</p>
                 <div className="flex flex-wrap gap-2 mt-1">
                   {details.retreats.map((r, i) => (
@@ -142,7 +142,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Calendar className="w-5 h-5 text-accent-400" />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest">Stay Period</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-widest">Stay Period</p>
                 <p className="text-primary-100 font-bold">{details.checkIn} — {details.checkOut}</p>
                 <p className="text-accent-400/80 text-xs font-bold mt-0.5 uppercase tracking-tighter">{details.numNights} Night{details.numNights > 1 ? 's' : ''} Stay</p>
               </div>
@@ -155,7 +155,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Users className="w-5 h-5 text-accent-400" />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest">People</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-widest">People</p>
                 <p className="text-primary-100 font-bold">{details.numGuests} Guest{details.numGuests > 1 ? 's' : ''}</p>
               </div>
             </div>
@@ -166,14 +166,14 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
               <p className="text-primary-400 text-[10px] uppercase font-bold tracking-widest mb-1">Total Stay Value</p>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl font-black text-accent-400">₹{details.price.toLocaleString()}</span>
-                <span className="text-[10px] text-primary-500 uppercase font-medium">INR</span>
+                <span className="text-[10px] text-primary-400 uppercase font-medium">INR</span>
               </div>
             </div>
             <div className="text-right">
               <p className="text-emerald-500/90 text-[10px] font-bold uppercase tracking-tighter flex items-center gap-1 justify-end">
                 <CheckCircle2 className="w-3 h-3" /> Flexible Payment
               </p>
-              <p className="text-primary-500 text-[10px] font-medium italic mt-0.5">Pay on Arrival</p>
+              <p className="text-primary-400 text-[10px] font-medium italic mt-0.5">Pay on Arrival</p>
             </div>
           </div>
 
@@ -235,7 +235,7 @@ function SubmitButton({ canConfirmBooking, packageName, onClick }) {
         className={`relative flex items-center justify-center gap-3 ${
           canConfirmBooking
             ? "text-primary-950"
-            : "text-primary-500"
+            : "text-primary-400"
         }`}
       >
         <span>Request {packageName} Package Stay</span>

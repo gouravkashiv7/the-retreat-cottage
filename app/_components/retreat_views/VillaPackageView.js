@@ -171,7 +171,7 @@ function VillaPackageView({ rooms, cabins, bookedDates, guestId, startDate, endD
               </span>
               <div className="flex items-baseline gap-3 justify-center">
                 {totalDiscount > 0 && (
-                  <span className="text-base sm:text-lg text-primary-500 line-through">
+                  <span className="text-base sm:text-lg text-primary-400 line-through">
                     ₹{totalRegularPrice}
                   </span>
                 )}

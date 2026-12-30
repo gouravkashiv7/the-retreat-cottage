@@ -156,7 +156,7 @@ export default function HostPage() {
                       <Phone className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="text-primary-900/60 font-black uppercase text-[10px] tracking-widest">Direct Call</p>
+                      <p className="text-primary-900 font-black uppercase text-[10px] tracking-widest">Direct Call</p>
                       <p className="font-bold text-lg">+91 99060 39157</p>
                     </div>
                   </div>
@@ -165,7 +165,7 @@ export default function HostPage() {
                       <Mail className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="text-primary-900/60 font-black uppercase text-[10px] tracking-widest">Email Inquiry</p>
+                      <p className="text-primary-900 font-black uppercase text-[10px] tracking-widest">Email Inquiry</p>
                       <p className="font-bold text-lg">admin@retreatcottage.in</p>
                     </div>
                   </div>
@@ -204,7 +204,7 @@ export default function HostPage() {
               ].map((stat, i) => (
                 <div key={i} className="space-y-2">
                   <p className="text-accent-400 text-2xl sm:text-3xl font-black tracking-tight">{stat.value}</p>
-                  <p className="text-primary-500 text-[10px] font-black uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-primary-400 text-[10px] font-black uppercase tracking-widest">{stat.label}</p>
                 </div>
               ))}
             </div>

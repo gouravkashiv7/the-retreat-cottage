@@ -329,9 +329,9 @@ function ReceiptsClient({ bookings }) {
                       {formatCurrency(grandTotal)}
                     </span>
                     {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-primary-500" />
+                      <ChevronUp className="w-5 h-5 text-primary-400" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-primary-500" />
+                      <ChevronDown className="w-5 h-5 text-primary-400" />
                     )}
                   </div>
                 </button>

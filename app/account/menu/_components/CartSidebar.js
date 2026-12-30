@@ -95,7 +95,7 @@ export default function CartSidebar({
                     <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <span className="text-primary-500 text-[10px] uppercase tracking-wider font-bold">
+                <span className="text-primary-400 text-[10px] uppercase tracking-wider font-bold">
                   {formatCurrency(c.unitPrice)} ea
                 </span>
               </div>

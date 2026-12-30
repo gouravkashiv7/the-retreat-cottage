@@ -34,7 +34,7 @@ export default function SubmitButton({
       {/* Content */}
       <div
         className={`relative flex items-center justify-center gap-3 ${
-          canConfirmBooking ? "text-primary-950" : "text-primary-500"
+          canConfirmBooking ? "text-primary-950" : "text-primary-400"
         }`}
       >
         <span>

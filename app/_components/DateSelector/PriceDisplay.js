@@ -54,7 +54,7 @@ function PricePerNight({ regularPrice, discount }) {
           <span className="text-xl sm:text-2xl">
             ₹{regularPrice - discount}
           </span>
-          <span className="line-through font-semibold text-primary-700 text-sm sm:text-base">
+          <span className="line-through font-semibold text-primary-900 text-sm sm:text-base">
             ₹{regularPrice}
           </span>
         </>

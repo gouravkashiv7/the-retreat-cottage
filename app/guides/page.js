@@ -134,7 +134,7 @@ export default function GuidesPage() {
               </p>
             </div>
 
-            <div className="px-5 py-2 bg-white/5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-primary-500">
+            <div className="px-5 py-2 bg-white/5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-primary-400">
               New Destinations
             </div>
           </div>

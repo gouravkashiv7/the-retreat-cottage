@@ -46,7 +46,7 @@ export default function RetreatsList({ title, retreats, type }) {
                   <p className="text-primary-300 text-sm mb-4 line-clamp-2 leading-relaxed">
                     {retreat.description}
                   </p>
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-primary-400">
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-primary-300">
                     <div className="flex items-center gap-1.5 px-2.5 py-1 bg-primary-800/60 rounded-full border border-primary-700/50">
                       <UsersIcon className="h-3.5 w-3.5 text-accent-400" />
                       <span>Up to {retreat.maxCapacity} Guests</span>
@@ -65,7 +65,7 @@ export default function RetreatsList({ title, retreats, type }) {
                   <div className="text-right flex flex-col items-end">
                     {discount > 0 ? (
                       <>
-                        <p className="text-sm text-primary-500 line-through decoration-red-500/40">
+                        <p className="text-sm text-primary-400 line-through decoration-red-500/40">
                           ₹{retreat.regularPrice}
                         </p>
                         <p className="text-xl sm:text-2xl font-black text-accent-400 leading-none mb-1">
@@ -77,7 +77,7 @@ export default function RetreatsList({ title, retreats, type }) {
                         ₹{retreat.regularPrice}
                       </p>
                     )}
-                    <p className="text-[10px] uppercase tracking-widest text-primary-500 font-bold">
+                    <p className="text-[10px] uppercase tracking-widest text-primary-400 font-bold">
                       Unit Nightly Rate
                     </p>
                   </div>

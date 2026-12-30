@@ -25,7 +25,7 @@ function PackageHeader({ pack, isLoading, setIsLoading }) {
               <span className="text-xl sm:text-2xl font-black text-accent-400">
                 ₹{pack.price}
               </span>
-              <span className="text-xs sm:text-sm text-primary-500 line-through">
+              <span className="text-xs sm:text-sm text-primary-400 line-through">
                 ₹{pack.originalPrice}
               </span>
             </div>

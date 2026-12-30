@@ -5,7 +5,7 @@ function GuestInfo({ type, numGuests, extraGuestPrice }) {
 
   return (
     <div className="w-full sm:w-auto text-center">
-      <p className="text-sm font-semibold text-primary-700">
+      <p className="text-sm font-semibold text-primary-900">
         {numGuests <= 2 ? (
           <span className="bg-green-100 px-3 py-1 rounded">
             Base price includes {numGuests} guest(s)

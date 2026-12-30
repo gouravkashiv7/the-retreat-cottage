@@ -49,7 +49,7 @@ function DateSelector({ settings, retreat, bookedDates, type, guestId }) {
         maxBookingLength={settings.maxBookingLength}
       />
 
-      <div className="flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 bg-accent-500 text-primary-800 py-4 md:px-3 md:py-1 md:h-full sm:py-0 sm:h-18 gap-4 sm:gap-0">
+      <div className="flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 bg-accent-500 text-primary-900 py-4 md:px-3 md:py-1 md:h-full sm:py-0 sm:h-18 gap-4 sm:gap-0">
         <PriceDisplay
           range={displayRange}
           retreat={retreat}

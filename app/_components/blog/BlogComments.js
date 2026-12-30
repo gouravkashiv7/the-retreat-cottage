@@ -130,7 +130,7 @@ export default function BlogComments({ blogId, initialComments = [] }) {
                   <span className="font-bold text-white text-lg">
                     {comment.guests?.fullName}
                   </span>
-                  <span className="text-[10px] uppercase font-black text-primary-500 tracking-widest bg-primary-800/50 px-2 py-0.5 rounded border border-white/5">
+                  <span className="text-[10px] uppercase font-black text-primary-400 tracking-widest bg-primary-800/50 px-2 py-0.5 rounded border border-white/5">
                     {new Date(comment.created_at).toLocaleDateString()}
                   </span>
                 </div>

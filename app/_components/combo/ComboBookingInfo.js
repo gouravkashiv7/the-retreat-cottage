@@ -24,7 +24,7 @@ export default function ComboBookingInfo({
       {formattedCheckIn && formattedCheckOut && (
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[10px] font-bold text-primary-500 uppercase tracking-widest mb-1.5 px-1">
+            <label className="block text-[10px] font-bold text-primary-400 uppercase tracking-widest mb-1.5 px-1">
               Check-in
             </label>
             <div className="w-full p-3 bg-primary-950/60 border border-white/5 rounded-xl text-primary-200 font-bold text-sm text-center">
@@ -32,7 +32,7 @@ export default function ComboBookingInfo({
             </div>
           </div>
           <div>
-            <label className="block text-[10px] font-bold text-primary-500 uppercase tracking-widest mb-1.5 px-1">
+            <label className="block text-[10px] font-bold text-primary-400 uppercase tracking-widest mb-1.5 px-1">
               Check-out
             </label>
             <div className="w-full p-3 bg-primary-950/60 border border-white/5 rounded-xl text-primary-200 font-bold text-sm text-center">
@@ -45,15 +45,15 @@ export default function ComboBookingInfo({
       {/* Stats Cards */}
       <div className="grid grid-cols-3 gap-2">
         <div className="bg-primary-950/40 p-3 rounded-xl border border-white/5 flex flex-col items-center">
-           <span className="text-[9px] font-bold text-primary-500 uppercase tracking-tight">Guests</span>
+           <span className="text-[9px] font-bold text-primary-400 uppercase tracking-tight">Guests</span>
            <span className="text-white font-black">{guestCount}</span>
         </div>
         <div className="bg-primary-950/40 p-3 rounded-xl border border-white/5 flex flex-col items-center">
-           <span className="text-[9px] font-bold text-primary-500 uppercase tracking-tight">Units</span>
+           <span className="text-[9px] font-bold text-primary-400 uppercase tracking-tight">Units</span>
            <span className="text-white font-black">{retreatCount}</span>
         </div>
         <div className="bg-primary-950/40 p-3 rounded-xl border border-white/5 flex flex-col items-center">
-           <span className="text-[9px] font-bold text-primary-500 uppercase tracking-tight">Max</span>
+           <span className="text-[9px] font-bold text-primary-400 uppercase tracking-tight">Max</span>
            <span className="text-white font-black">{totalCapacity}</span>
         </div>
       </div>
@@ -72,7 +72,7 @@ export default function ComboBookingInfo({
       {/* Special Requirements */}
       {showSpecialRequirements && (
         <div>
-          <label className="block text-[10px] font-bold text-primary-500 uppercase tracking-widest mb-2 px-1">
+          <label className="block text-[10px] font-bold text-primary-400 uppercase tracking-widest mb-2 px-1">
             Special Requirements
           </label>
           <textarea
@@ -107,7 +107,7 @@ function PriceSummary({
     <div className="pt-6 border-t border-white/10">
       <div className="flex justify-between items-end">
         <div>
-           <p className="text-[10px] font-bold text-primary-500 uppercase tracking-[0.2em] mb-1">Total Stay Value</p>
+           <p className="text-[10px] font-bold text-primary-400 uppercase tracking-[0.2em] mb-1">Total Stay Value</p>
            {hasDiscount && (
              <p className="text-xs text-primary-600 line-through mb-1">
                ₹{totalOriginalPriceForStay.toLocaleString()}
@@ -115,14 +115,14 @@ function PriceSummary({
            )}
            <div className="flex items-baseline gap-2">
              <span className="text-3xl font-black text-accent-400">₹{totalPriceForStay.toLocaleString()}</span>
-             <span className="text-[10px] text-primary-500 uppercase font-bold">INR</span>
+             <span className="text-[10px] text-primary-400 uppercase font-bold">INR</span>
            </div>
         </div>
         <div className="text-right">
            <p className="text-accent-400/80 text-[10px] font-bold uppercase tracking-tighter">
              {numNights} Night{numNights !== 1 ? 's' : ''} Stay
            </p>
-           <p className="text-primary-500 text-[10px] font-medium italic mt-0.5">₹{totalPrice.toLocaleString()} / night</p>
+           <p className="text-primary-400 text-[10px] font-medium italic mt-0.5">₹{totalPrice.toLocaleString()} / night</p>
         </div>
       </div>
     </div>

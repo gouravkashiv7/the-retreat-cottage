@@ -139,7 +139,7 @@ export default function FeedbackSection({ initialFeedbacks = [] }) {
                     <p className="font-black text-white text-lg leading-tight group-hover:text-accent-500 transition-colors">
                         {fb.guests?.fullName}
                     </p>
-                    <div className="flex items-center gap-3 text-primary-500 text-[10px] font-black uppercase tracking-widest mt-1">
+                    <div className="flex items-center gap-3 text-primary-400 text-[10px] font-black uppercase tracking-widest mt-1">
                         <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {new Date(fb.created_at).toLocaleDateString()}</span>
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {new Date(fb.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
@@ -153,11 +153,11 @@ export default function FeedbackSection({ initialFeedbacks = [] }) {
                     {fb.guests?.fullName}
                   </span>
                   <div className="flex items-center gap-4">
-                    <div className="flex items-center gap-1.5 text-primary-500 text-[10px] font-black uppercase tracking-[0.2em] bg-primary-800/50 px-3 py-1.5 rounded-full border border-white/5 shadow-inner">
+                    <div className="flex items-center gap-1.5 text-primary-400 text-[10px] font-black uppercase tracking-[0.2em] bg-primary-800/50 px-3 py-1.5 rounded-full border border-white/5 shadow-inner">
                         <Calendar className="h-3 w-3 text-accent-500/50" />
                         {new Date(fb.created_at).toLocaleDateString()}
                     </div>
-                    <div className="flex items-center gap-1.5 text-primary-500 text-[10px] font-black uppercase tracking-[0.2em] bg-primary-800/50 px-3 py-1.5 rounded-full border border-white/5 shadow-inner">
+                    <div className="flex items-center gap-1.5 text-primary-400 text-[10px] font-black uppercase tracking-[0.2em] bg-primary-800/50 px-3 py-1.5 rounded-full border border-white/5 shadow-inner">
                         <Clock className="h-3 w-3 text-accent-500/50" />
                         {new Date(fb.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>

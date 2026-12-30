@@ -73,7 +73,7 @@ export default async function Page({ searchParams }) {
           {/* Divider */}
           <div className="flex items-center gap-4 mb-8">
             <div className="flex-1 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
-            <span className="text-primary-500 text-[10px] font-bold uppercase tracking-widest">
+            <span className="text-primary-400 text-[10px] font-bold uppercase tracking-widest">
               Continue with
             </span>
             <div className="flex-1 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
@@ -83,7 +83,7 @@ export default async function Page({ searchParams }) {
           <SignInButton callbackUrl={callbackUrl} />
 
           {/* Trust Signals */}
-          <div className="mt-8 flex items-center justify-center gap-2 text-primary-500">
+          <div className="mt-8 flex items-center justify-center gap-2 text-primary-400">
             <Shield className="h-3.5 w-3.5" />
             <span className="text-[11px] font-medium">
               Secured with Google Authentication

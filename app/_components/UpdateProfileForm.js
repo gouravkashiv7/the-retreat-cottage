@@ -414,7 +414,7 @@ function UpdateProfileForm({ guest, children }) {
               <div className="bg-primary-900/40 border border-accent-500/10 rounded-xl p-8 flex flex-col items-center justify-center text-center">
                 <ShieldCheck className="w-10 h-10 text-primary-700 mb-3" />
                 <h5 className="text-primary-300 font-bold mb-1">Upload Locked</h5>
-                <p className="text-primary-500 text-xs">
+                <p className="text-primary-400 text-xs">
                   Please select an ID type in Step 1 to enable image upload and Smart Fill.
                 </p>
               </div>
@@ -451,7 +451,7 @@ function UpdateProfileForm({ guest, children }) {
                     </div>
                   ) : (
                     <>
-                      <UploadCloud className="w-8 h-8 text-primary-500 mb-2 group-hover:text-accent-400 transition-colors" />
+                      <UploadCloud className="w-8 h-8 text-primary-400 mb-2 group-hover:text-accent-400 transition-colors" />
                       <p className="text-xs font-medium text-primary-300">
                         Front Image
                       </p>
@@ -490,7 +490,7 @@ function UpdateProfileForm({ guest, children }) {
                     </div>
                   ) : (
                     <>
-                      <UploadCloud className="w-8 h-8 text-primary-500 mb-2 group-hover:text-accent-400 transition-colors" />
+                      <UploadCloud className="w-8 h-8 text-primary-400 mb-2 group-hover:text-accent-400 transition-colors" />
                       <p className="text-xs font-medium text-primary-300">
                         Back Image
                       </p>

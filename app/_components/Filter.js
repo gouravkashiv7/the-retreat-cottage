@@ -89,8 +89,8 @@ function Filter() {
             <span
               className={`block text-[10px] font-medium mt-0.5 ${
                 activeFilter === btn.key
-                  ? "text-primary-800/70"
-                  : "text-primary-500"
+                  ? "text-primary-900"
+                  : "text-primary-400"
               }`}
             >
               {btn.sub}
@@ -112,7 +112,7 @@ function Filter() {
               <span className="block text-left">Custom</span>
               <span
                 className={`block text-[10px] font-medium mt-0.5 text-left ${
-                  isCustomGuest ? "text-primary-800/70" : "text-primary-500"
+                  isCustomGuest ? "text-primary-900" : "text-primary-400"
                 }`}
               >
                 {isCustomGuest ? `${activeFilter} guests` : "1-10 guests"}
@@ -121,7 +121,7 @@ function Filter() {
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-300 ${
                 isDropdownOpen ? "rotate-180" : ""
-              } ${isCustomGuest ? "text-primary-800" : "text-primary-500"}`}
+              } ${isCustomGuest ? "text-primary-800" : "text-primary-400"}`}
             />
           </button>
 

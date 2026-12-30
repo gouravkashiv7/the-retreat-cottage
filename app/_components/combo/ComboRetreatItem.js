@@ -50,7 +50,7 @@ export default function ComboRetreatItem({ retreat, extraGuestPrice }) {
 
           <div className="flex flex-col items-end">
             <p className="text-xl font-black text-accent-400">₹{retreatFinalPrice.toLocaleString()}</p>
-            <p className="text-[10px] text-primary-500 uppercase font-bold tracking-tighter">per night</p>
+            <p className="text-[10px] text-primary-400 uppercase font-bold tracking-tighter">per night</p>
           </div>
         </div>
 

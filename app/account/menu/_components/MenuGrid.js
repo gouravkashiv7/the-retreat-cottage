@@ -54,7 +54,7 @@ function MenuItemCard({
         <div className="flex items-center justify-between pt-3 mt-auto border-t border-primary-800/50">
           <div className="flex items-center gap-1.5">
              <div className="w-1.5 h-1.5 rounded-full bg-accent-500/40" />
-             <span className="text-primary-500 text-[10px] font-black tracking-widest uppercase">
+             <span className="text-primary-400 text-[10px] font-black tracking-widest uppercase">
                 {item.category}
              </span>
           </div>

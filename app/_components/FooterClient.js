@@ -230,7 +230,7 @@ export default function FooterClient() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={stagger}
-          className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-primary-500"
+          className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-primary-400"
         >
           <m.p variants={fadeIn}>
             © {currentYear} The Retreat Cottage. All rights reserved.
@@ -241,10 +241,10 @@ export default function FooterClient() {
             href="https://gouravkashiv.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-primary-500 hover:text-accent-400 transition-colors duration-300"
+            className="flex items-center gap-1.5 text-primary-400 hover:text-accent-400 transition-colors duration-300"
           >
             Developed by{" "}
-            <span className="font-semibold text-accent-500/70 hover:text-accent-400 transition-colors">
+            <span className="font-semibold text-accent-500 hover:text-accent-400 transition-colors">
               Codefinite
             </span>
             <ExternalLink className="w-2.5 h-2.5" />

@@ -54,7 +54,7 @@ function PhoneModal({ isOpen, onClose, onSave }) {
         <div className="p-6 sm:p-8">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-primary-500 hover:text-primary-300 transition-colors"
+            className="absolute top-4 right-4 text-primary-400 hover:text-primary-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -75,7 +75,7 @@ function PhoneModal({ isOpen, onClose, onSave }) {
                 Phone Number
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-500 text-sm font-medium">+91</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-400 text-sm font-medium">+91</span>
                 <input
                   type="tel"
                   value={phone}
@@ -90,7 +90,7 @@ function PhoneModal({ isOpen, onClose, onSave }) {
                 />
               </div>
               <div className="flex items-center justify-between mt-2">
-                <p className="text-[11px] text-primary-500">
+                <p className="text-[11px] text-primary-400">
                   {digits.length}/10 digits
                 </p>
                 {digits.length === 10 && (
@@ -139,7 +139,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
         <div className="p-6 sm:p-8">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-primary-500 hover:text-primary-300 transition-colors"
+            className="absolute top-4 right-4 text-primary-400 hover:text-primary-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -154,7 +154,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Home className="w-4 h-4 text-accent-400" />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-wider">Accommodation</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-wider">Accommodation</p>
                 <p className="text-white font-semibold">{details.typeName} {details.retreatName}</p>
               </div>
             </div>
@@ -166,7 +166,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Calendar className="w-4 h-4 text-accent-400" />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-wider">Stay Period</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-wider">Stay Period</p>
                 <p className="text-white font-semibold">{details.checkIn} → {details.checkOut}</p>
                 <p className="text-primary-400 text-xs">{details.numNights} {details.numNights === 1 ? "night" : "nights"}</p>
               </div>
@@ -179,7 +179,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
                 <Users className="w-4 h-4 text-accent-400" />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-primary-500 uppercase tracking-wider">Guests</p>
+                <p className="text-[10px] font-bold text-primary-400 uppercase tracking-wider">Guests</p>
                 <p className="text-white font-semibold">{details.numGuests} {details.numGuests === 1 ? "Guest" : "Guests"}</p>
               </div>
             </div>
@@ -191,7 +191,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
             <span className="text-2xl font-bold text-accent-400">₹{details.price.toLocaleString()}</span>
           </div>
 
-          <p className="text-primary-500 text-[10px] text-center mt-1 italic">Payment on arrival</p>
+          <p className="text-primary-400 text-[10px] text-center mt-1 italic">Payment on arrival</p>
 
           {/* Action Buttons */}
           <div className="grid grid-cols-2 gap-3 mt-6">
