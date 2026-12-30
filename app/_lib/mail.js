@@ -5,14 +5,15 @@
  * @param {string} name - Guest's full name
  */
 export async function sendWelcomeEmail(email, name) {
-  const edgeFunctionUrl = `${process.env.SUPABASE_URL}/functions/v1/send-welcome-email`;
+  const edgeFunctionUrl = `${process.env.SUPABASE_URL}/functions/v1/send-guest-welcome-email`;
 
   try {
     const response = await fetch(edgeFunctionUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.SUPABASE_KEY}`,
+        // The function only accepts this site's server, not the public key
+        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
       },
       body: JSON.stringify({
         guestName: name,

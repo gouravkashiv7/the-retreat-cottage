@@ -7,14 +7,49 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+// The guest website's server calls this when a guest first signs up, sending
+// the project's service key. The public key is not enough, because anyone can
+// read it and could send email from our address.
+async function isOurServer(req: Request): Promise<boolean> {
+  const key = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
+  if (!key) return false;
+  if (key === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return true;
+
+  // Any other key counts only if the project accepts it for admin work
+  const res = await fetch(
+    `${Deno.env.get("SUPABASE_URL")}/auth/v1/admin/users?per_page=1`,
+    { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+  );
+  return res.ok;
+}
+
+// The name comes from the guest's Google account, so it is not trusted
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  if (!(await isOurServer(req))) {
+    return new Response(JSON.stringify({ error: "Not authorized" }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 403,
+    });
+  }
+
   try {
-    const { guestName, guestEmail } = await req.json();
+    const body = await req.json();
+    const guestName = escapeHtml(body.guestName);
+    const guestEmail = body.guestEmail;
 
     if (!guestEmail) {
       throw new Error("Guest email is required.");
