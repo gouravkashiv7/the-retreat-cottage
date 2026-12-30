@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { differenceInDays } from "date-fns";
+import { differenceInDays, format } from "date-fns";
 import { createBooking, updateGuestPhone } from "../_lib/actions";
 import { useReservation } from "@/app/_components/contexts/ReservationContext";
 import { useForm } from "react-hook-form";
@@ -224,7 +224,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, details, isSubmitting }) {
 }
 
 // ── Main Reservation Form ──
-function ReservationForm({ retreat, user, guest, type }) {
+function ReservationForm({ retreat, user, guest, type, extraGuestPrice }) {
   const router = useRouter();
   const {
     id: retreatId,
@@ -245,7 +245,9 @@ function ReservationForm({ retreat, user, guest, type }) {
   const endDate = range?.to || null;
   const numNights =
     startDate && endDate ? differenceInDays(endDate, startDate) : 0;
-  const accommodationPrice = Number(numNights * (regularPrice - discount));
+  const extraGuests = type === "cabin" ? Math.max(0, numGuests - 2) : 0;
+  const accommodationPrice =
+    numNights * (regularPrice - discount + extraGuests * extraGuestPrice);
 
   const typeName = type === "cabin" ? "Cabin" : "Room";
 
@@ -301,14 +303,17 @@ function ReservationForm({ retreat, user, guest, type }) {
     try {
       const formData = new FormData();
       Object.entries(data).forEach(([key, value]) => {
-        formData.append(key, value);
+        formData.append(key, value ?? "");
       });
-      formData.append("accommodationPrice", accommodationPrice);
+      formData.set("startDate", format(data.startDate, "yyyy-MM-dd"));
+      formData.set("endDate", format(data.endDate, "yyyy-MM-dd"));
 
-      const result = await createBooking(
-        { startDate: data.startDate, endDate: data.endDate, numNights },
-        formData,
-      );
+      const result = await createBooking(formData);
+      if (result?.error) {
+        setShowConfirmModal(false);
+        toast.error(result.error);
+        return;
+      }
 
       if (result?.redirect) {
         setShowConfirmModal(false);
@@ -321,9 +326,7 @@ function ReservationForm({ retreat, user, guest, type }) {
       }
     } catch (error) {
       setShowConfirmModal(false);
-      toast.error(
-        error.message || "Failed to submit request. Please try again.",
-      );
+      toast.error("Failed to submit request. Please try again.");
     }
   };
 

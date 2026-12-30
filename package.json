@@ -7,6 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "biome check",
+    "test": "node --test \"app/**/*.test.mjs\"",
     "format": "biome format --write"
   },
   "dependencies": {

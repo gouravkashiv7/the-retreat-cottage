@@ -32,11 +32,6 @@ export function isSameISTDay(date1, date2) {
 }
 
 // Date and Time helpers
-export function convertToISTDate(utcDate) {
-  const date = new Date(utcDate);
-  return new Date(date.getTime() + 5.5 * 60 * 60 * 1000);
-}
-
 export function convertToUTC(date) {
   return new Date(date.getTime() - 5.5 * 60 * 60 * 1000);
 }
@@ -55,50 +50,11 @@ export function formatDateForDisplay(date) {
   });
 }
 
-// Retreat ID parsing
-export function parseRetreatIds(retreatId) {
-  if (typeof retreatId === "string") {
-    if (retreatId.startsWith("[")) {
-      return JSON.parse(retreatId);
-    } else if (retreatId.startsWith("{")) {
-      const obj = JSON.parse(retreatId);
-      return [obj.id];
-    } else {
-      return [parseInt(retreatId)];
-    }
-  } else if (Array.isArray(retreatId)) {
-    return retreatId;
-  } else {
-    return [retreatId];
-  }
-}
-
 export function getRetreatType(retreatId) {
   const id = parseInt(retreatId);
   if ([1, 2].includes(id)) return "cabin";
   if ([3, 4, 5].includes(id)) return "room";
   throw new Error(`Invalid retreat ID: ${retreatId}`);
-}
-
-export function hasDateConflict(existingBookings, newStartDate, newEndDate) {
-  // Use local date strings to preserve the intended dates
-  const getDateString = (date) => {
-    const d = new Date(date);
-    return d.toLocaleDateString("en-CA"); // YYYY-MM-DD format
-  };
-
-  const newStart = getDateString(newStartDate);
-  const newEnd = getDateString(newEndDate);
-
-  return existingBookings.some((booking) => {
-    const existingStart = getDateString(booking.startDate);
-    const existingEnd = getDateString(booking.endDate);
-
-    // Check for overlap using date strings
-    const hasConflict = newStart < existingEnd && newEnd > existingStart;
-
-    return hasConflict;
-  });
 }
 
 export function calculateNumNights(startDate, endDate) {

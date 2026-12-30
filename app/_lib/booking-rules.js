@@ -1,0 +1,138 @@
+// Dates and prices for stay requests. No imports, so `node --test` can run it.
+
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const GUESTS_PER_UNIT = 2;
+
+// An error whose message is safe to show to the guest.
+export class BookingError extends Error {}
+
+// The calendar day in India as YYYY-MM-DD, or null. Older bookings were saved
+// either at midnight UTC or at midnight in India; both give the intended day.
+export function toStayDay(value) {
+  if (!value) return null;
+  const text = value instanceof Date ? value.toISOString() : String(value);
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const date = new Date(`${text}T00:00:00Z`);
+    const isRealDay =
+      !Number.isNaN(date.getTime()) && date.toISOString().startsWith(text);
+    return isRealDay ? text : null;
+  }
+
+  const hasZone = /(Z|[+-]\d{2}(:?\d{2})?)$/.test(text);
+  const time = new Date(hasZone ? text : `${text}Z`).getTime();
+  if (Number.isNaN(time)) return null;
+  return new Date(time + IST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+function nightsBetween(startDay, endDay) {
+  return Math.round((Date.parse(endDay) - Date.parse(startDay)) / DAY_MS);
+}
+
+// Same rule as the date pickers: a request that is still unconfirmed only
+// blocks the guest who made it.
+export function hasStayConflict(bookings, startDate, endDate, guestId) {
+  const start = toStayDay(startDate);
+  const end = toStayDay(endDate);
+
+  return bookings.some((booking) => {
+    const blocks =
+      ["confirmed", "checked-in", "blocked"].includes(booking.status) ||
+      (booking.status === "unconfirmed" &&
+        guestId != null &&
+        String(booking.guestId) === String(guestId));
+    if (!blocks) return false;
+
+    const bookedStart = toStayDay(booking.startDate);
+    const bookedEnd = toStayDay(booking.endDate);
+    return start < bookedEnd && end > bookedStart;
+  });
+}
+
+// Works out a stay from database rows. `units` are rooms and cabins with their
+// `type`; a cabin can take one extra guest for a nightly charge.
+export function quoteStay({
+  units,
+  startDate,
+  endDate,
+  numGuests,
+  extraGuestPrice,
+  fullCabinIds = [],
+}) {
+  const start = toStayDay(startDate);
+  const end = toStayDay(endDate);
+  if (!start || !end || start >= end) {
+    throw new BookingError("Please choose valid check-in and check-out dates.");
+  }
+  if (units.length === 0) {
+    throw new BookingError("Please choose at least one room or cabin.");
+  }
+  if (!Number.isInteger(numGuests) || numGuests < 1) {
+    throw new BookingError("Please choose the number of guests.");
+  }
+
+  const cabins = units.filter((unit) => unit.type === "cabin");
+  const extraGuests = Math.max(0, numGuests - units.length * GUESTS_PER_UNIT);
+  if (extraGuests > cabins.length) {
+    throw new BookingError("That is too many guests for this stay.");
+  }
+  const fullCabins = [
+    ...cabins.filter((cabin) => fullCabinIds.includes(cabin.id)),
+    ...cabins.filter((cabin) => !fullCabinIds.includes(cabin.id)),
+  ].slice(0, extraGuests);
+
+  const pricedUnits = units.map((unit) => {
+    const isFull = fullCabins.includes(unit);
+    const discount = Math.round(
+      (unit.regularPrice * (unit.discount || 0)) / 100,
+    );
+    return {
+      id: unit.id,
+      type: unit.type,
+      pricePerNight:
+        unit.regularPrice - discount + (isFull ? extraGuestPrice : 0),
+      isFull,
+    };
+  });
+  const numNights = nightsBetween(start, end);
+  const nightlyTotal = pricedUnits.reduce(
+    (sum, unit) => sum + unit.pricePerNight,
+    0,
+  );
+
+  return {
+    startDate: start,
+    endDate: end,
+    numNights,
+    units: pricedUnits,
+    totalPrice: nightlyTotal * numNights,
+  };
+}
+
+// The fields to save when a guest adds or removes breakfast.
+export function breakfastUpdate(booking, wantsBreakfast, breakfastPrice) {
+  if (Boolean(booking.hasBreakfast) === wantsBreakfast) return {};
+  const extrasPrice = wantsBreakfast ? booking.numGuests * breakfastPrice : 0;
+  return {
+    hasBreakfast: wantsBreakfast,
+    extrasPrice,
+    totalPrice: booking.totalPrice - (booking.extrasPrice || 0) + extrasPrice,
+  };
+}
+
+// Prices a food order from the menu.
+export function orderLines(menu, items) {
+  const lines = items.map(({ menuItemId, quantity }) => {
+    const menuItem = menu.find((entry) => entry.id === menuItemId);
+    if (!menuItem || !Number.isInteger(quantity) || quantity < 1) {
+      throw new BookingError("Please check your order and try again.");
+    }
+    return { menuItemId, quantity, unitPrice: menuItem.price };
+  });
+  if (lines.length === 0) throw new BookingError("Your order is empty.");
+  return {
+    lines,
+    totalPrice: lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0),
+  };
+}

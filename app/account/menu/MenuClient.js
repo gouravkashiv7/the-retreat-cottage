@@ -98,7 +98,6 @@ export default function MenuClient({
       const items = cart.map((c) => ({
         menuItemId: c.menuItemId,
         quantity: c.quantity,
-        unitPrice: c.unitPrice,
       }));
 
       const result = await placeOrderAction(checkedInBooking.id, items);

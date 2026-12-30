@@ -5,7 +5,7 @@ import BookingHeader from "@/app/_components/booking/BookingHeader";
 import RetreatsList from "@/app/_components/booking/RetreatsList";
 import PackageFeatures from "@/app/_components/booking/PackageFeatures";
 import BookingSummary from "@/app/_components/booking/BookingSummary";
-import { getAllBookedDates } from "@/app/_lib/dates";
+import { getUnifiedBookedDates } from "@/app/_lib/live-availability";
 import { auth } from "@/app/_lib/auth";
 
 export default async function GroundFloorBookingPage() {
@@ -53,7 +53,7 @@ export default async function GroundFloorBookingPage() {
   ];
 
   const settings = await getSettings();
-  const bookedDates = await getAllBookedDates();
+  const bookedDates = await getUnifiedBookedDates();
 
   // Fixed guest option for ground floor: only 6 guests
   const guestOptions = [6];

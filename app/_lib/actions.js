@@ -3,17 +3,17 @@ import { redirect } from "next/navigation";
 import { auth, signIn, signOut } from "./auth";
 import { supabase, supabaseAdmin } from "./supabase";
 import { revalidatePath } from "next/cache";
-import { getBookings, getSettings, getCheckedInBooking } from "./data-service";
-import { getBookedDatesById } from "./dates";
-
 import {
-  convertToISTDate,
-  parseRetreatIds,
-  getRetreatType,
-  hasDateConflict,
-  sanitizeObservations,
-} from "./booking-helpers";
-import { sendBookingEmail } from "./email";
+  getBooking,
+  getBookings,
+  getCheckedInBooking,
+  getMenu,
+  getSettings,
+} from "./data-service";
+
+import { getRetreatType, sanitizeObservations } from "./booking-helpers";
+import { BookingError, breakfastUpdate, orderLines } from "./booking-rules";
+import { createStayRequest } from "./stay-request";
 
 export async function updateGuestPhone(phone) {
   const session = await auth();
@@ -33,166 +33,21 @@ export async function updateGuestPhone(phone) {
   return { success: true };
 }
 
-export async function createBooking(bookingData, formData) {
-  const session = await auth();
-  if (!session) throw new Error("User must be logged in");
+export async function createBooking(formData) {
+  const retreatId = Number(formData.get("retreatId"));
+  const type = getRetreatType(retreatId);
 
-  try {
-    const numGuests = Number(formData.get("numGuests"));
-    const retreatId = formData.get("retreatId");
-    const observations = sanitizeObservations(formData.get("observations"));
-    const numNights = bookingData.numNights;
-    const { extraGuestPrice } = await getSettings();
-    let accommodationPrice = Number(formData.get("accommodationPrice"));
-    const startDateIST = convertToISTDate(bookingData.startDate);
-    const endDateIST = convertToISTDate(bookingData.endDate);
-    if (numGuests === 3) {
-      accommodationPrice += extraGuestPrice;
-    }
-    await validateDateAvailability(
-      retreatId,
-      startDateIST,
-      endDateIST,
-      session.user.guestId,
-    );
+  const result = await createStayRequest({
+    units: [{ id: retreatId, type }],
+    startDate: formData.get("startDate"),
+    endDate: formData.get("endDate"),
+    numGuests: Number(formData.get("numGuests")),
+    observations: formData.get("observations"),
+    packageName: `${type === "cabin" ? "Cabin" : "Room"} ${retreatId}`,
+  });
 
-    const newBooking = {
-      ...bookingData,
-      startDate: startDateIST,
-      endDate: endDateIST,
-      guestId: session.user.guestId,
-      numGuests,
-      observations,
-      extrasPrice: 0,
-      accommodationPrice,
-      totalPrice: accommodationPrice,
-      status: "unconfirmed",
-      hasBreakfast: false,
-      isPaid: false,
-    };
-
-    const { data, error } = await supabaseAdmin
-      .from("bookings")
-      .insert([newBooking])
-      .select()
-      .single();
-
-    if (error) {
-      throw new Error(`Booking could not be created: ${error.message}`);
-    }
-
-    await processRetreats(
-      data.id,
-      retreatId,
-      numGuests,
-      accommodationPrice,
-      numNights,
-    );
-
-    if (retreatId) {
-      const type = [1, 2].includes(Number(retreatId)) ? "cabin" : "room";
-      revalidatePath(`/retreats/${type}/${retreatId}`);
-    }
-
-    // Send the booking email
-    await sendBookingEmail({
-      guestName: session.user.name,
-      guestEmail: session.user.email,
-      packageName: retreatId <= 2 ? `Cabin ${retreatId}` : `Room ${retreatId}`,
-      startDate: startDateIST,
-      endDate: endDateIST,
-      totalPrice: accommodationPrice,
-      numNights,
-      numGuests,
-      guestId: session.user.guestId,
-      bookedItems: [{ id: parseInt(retreatId), type: retreatId <= 2 ? 'cabin' : 'room' }],
-    });
-
-    return { success: true, redirect: "/retreats/thankyou" };
-  } catch (error) {
-    throw error;
-  }
-}
-
-async function processRetreats(
-  bookingId,
-  retreatId,
-  numGuests,
-  accommodationPrice,
-  numNights,
-) {
-  try {
-    const retreatIds = parseRetreatIds(retreatId);
-
-    for (const retreatId of retreatIds) {
-      const retreatNum = parseInt(retreatId);
-      const type = getRetreatType(retreatNum);
-
-      const tableName = type === "cabin" ? "booking_cabins" : "booking_rooms";
-      // Calculate base price per night
-      let pricePerNight = accommodationPrice / numNights;
-
-      const insertData = {
-        bookingId: bookingId,
-        [type === "cabin" ? "cabinId" : "roomId"]: retreatNum,
-        [`booking${type.charAt(0).toUpperCase() + type.slice(1)}Price`]:
-          pricePerNight,
-        ...(type === "cabin" && { isFull: numGuests >= 3 }),
-      };
-
-      const { error } = await supabaseAdmin.from(tableName).insert(insertData);
-
-      if (error) {
-        throw new Error(`Failed to book ${type}: ${error.message}`);
-      }
-    }
-  } catch (error) {
-    await supabaseAdmin.from("bookings").delete().eq("id", bookingId);
-    throw error;
-  }
-}
-
-async function validateDateAvailability(
-  retreatId,
-  startDate,
-  endDate,
-  currentGuestId,
-) {
-  const retreatIds = parseRetreatIds(retreatId);
-
-  for (const retreatId of retreatIds) {
-    const retreatNum = parseInt(retreatId);
-    const type = getRetreatType(retreatNum);
-
-    const allBookings = await getBookedDatesById(retreatNum, type);
-
-    // Filter bookings to match DateSelector logic:
-    // 1. Confirmed, checked-in, or blocked bookings always count
-    // 2. Unconfirmed bookings only count if they belong to the SAME guest
-    const blockingBookings = allBookings.filter((booking) => {
-      if (
-        booking.status === "confirmed" ||
-        booking.status === "checked-in" ||
-        booking.status === "blocked"
-      ) {
-        return true;
-      }
-
-      if (booking.status === "unconfirmed" && currentGuestId) {
-        return String(booking.guestId) === String(currentGuestId);
-      }
-
-      return false;
-    });
-
-    if (hasDateConflict(blockingBookings, startDate, endDate)) {
-      throw new Error(
-        `${
-          type.charAt(0).toUpperCase() + type.slice(1)
-        } ${retreatNum} is already booked for the selected dates. Please choose different dates.`,
-      );
-    }
-  }
+  if (result.success) revalidatePath(`/retreats/${type}/${retreatId}`);
+  return result;
 }
 
 export async function updateBooking(formData) {
@@ -207,13 +62,17 @@ export async function updateBooking(formData) {
   if (!guestBookingIds.includes(bookingId))
     throw new Error("You are not allowed to update this booking");
 
+  const [booking, { breakfastPrice }] = await Promise.all([
+    getBooking(bookingId),
+    getSettings(),
+  ]);
   const updateData = {
-    accommodationPrice: Number(formData.get("accommodationPrice")),
-    extrasPrice: Number(formData.get("extrasPrice")),
-    totalPrice: Number(formData.get("totalPrice")),
-    status: formData.get("status"),
-    hasBreakfast: formData.get("hasBreakfast"),
-    observations: formData.get("observations").slice(0, 1000),
+    ...breakfastUpdate(
+      booking,
+      formData.get("hasBreakfast") === "true",
+      breakfastPrice || 225,
+    ),
+    observations: sanitizeObservations(formData.get("observations")),
   };
   const { error } = await supabase
     .from("bookings")
@@ -477,10 +336,16 @@ export async function placeOrderAction(bookingId, items) {
 
   const guestId = session.user.guestId;
 
-  const totalPrice = items.reduce(
-    (acc, item) => acc + item.unitPrice * item.quantity,
-    0,
-  );
+  let pricedOrder;
+  try {
+    pricedOrder = orderLines(await getMenu(), items);
+  } catch (error) {
+    if (error instanceof BookingError) {
+      return { success: false, message: error.message };
+    }
+    throw error;
+  }
+  const { lines, totalPrice } = pricedOrder;
 
   // Insert order header
   const { data: order, error: orderError } = await supabaseAdmin
@@ -507,12 +372,7 @@ export async function placeOrderAction(bookingId, items) {
   }
 
   // Insert order items
-  const orderItems = items.map((item) => ({
-    orderId: order.id,
-    menuItemId: item.menuItemId,
-    quantity: item.quantity,
-    unitPrice: item.unitPrice,
-  }));
+  const orderItems = lines.map((line) => ({ ...line, orderId: order.id }));
 
   const { error: itemsError } = await supabaseAdmin
     .from("order_items")

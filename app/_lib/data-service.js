@@ -79,19 +79,6 @@ export async function getCabinPrice(id) {
 
   return data;
 }
-export async function getRoomPrice(id) {
-  const { data, error } = await supabase
-    .from("rooms")
-    .select("regularPrice, discount")
-    .eq("id", id)
-    .single();
-
-  if (error) {
-    console.error(error);
-  }
-
-  return data;
-}
 
 // Guests are uniquely identified by their email address
 export async function getGuest(email) {

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { createCombo } from "@/app/_lib/createCombo";
 import SubmitButton from "./SubmitButton";
 import { useState, useRef } from "react";
+import { toast } from "sonner";
 import { m, AnimatePresence } from "framer-motion";
 import { updateGuestPhone } from "@/app/_lib/actions";
 import { 
@@ -214,7 +215,6 @@ export default function BookingForm({
   totalPriceForStay,
   specialRequirements,
   comboData,
-  extraGuestPrice,
   canConfirmBooking,
   resetRange,
   guest,
@@ -251,6 +251,7 @@ export default function BookingForm({
       if (formRef.current) {
         const formData = new FormData(formRef.current);
         const result = await createCombo(formData);
+        if (result?.error) toast.error(result.error);
         if (result?.redirect) {
           resetRange?.();
           router.push(result.redirect);
@@ -258,6 +259,7 @@ export default function BookingForm({
       }
     } catch (error) {
       console.error("Booking error:", error);
+      toast.error("Failed to submit request. Please try again.");
     } finally {
       setIsSubmitting(false);
       setShowConfirmModal(false);
@@ -279,17 +281,14 @@ export default function BookingForm({
         {/* Hidden Inputs for Form Data */}
         <input type="hidden" name="startDate" value={formattedCheckIn} />
         <input type="hidden" name="endDate" value={formattedCheckOut} />
-        <input type="hidden" name="numNights" value={numNights} />
         <input type="hidden" name="numGuests" value={guestCount} />
         <input type="hidden" name="comboId" value={comboId} />
-        <input type="hidden" name="totalPrice" value={totalPriceForStay} />
         <input type="hidden" name="observations" value={specialRequirements} />
         <input
           type="hidden"
           name="bookedRetreats"
           value={JSON.stringify(comboData)}
         />
-        <input type="hidden" name="extraGuestPrice" value={extraGuestPrice} />
 
         <SubmitButton
           canConfirmBooking={canConfirmBooking}

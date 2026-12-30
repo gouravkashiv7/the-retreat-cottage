@@ -8,14 +8,14 @@ import {
   parseComboId,
   calculateCombinationPricing,
 } from "@/app/_components/utils/combo-utils";
-import { getAllBookedDates } from "@/app/_lib/dates";
+import { getUnifiedBookedDates } from "@/app/_lib/live-availability";
 import { auth } from "@/app/_lib/auth";
 
 export default async function ComboDetailsPage({ params }) {
   const session = await auth();
   const guest = await getGuest(session?.user?.email);
   const guestId = session?.user?.guestId;
-  const bookedDates = await getAllBookedDates();
+  const bookedDates = await getUnifiedBookedDates();
   const { comboId } = await params;
   const settings = await getSettings();
   const { extraGuestPrice } = settings;

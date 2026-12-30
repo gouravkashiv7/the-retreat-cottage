@@ -61,7 +61,6 @@ export default function ComboBookingSummary({
         totalPriceForStay={enhancedPricing.totalPriceForStay}
         specialRequirements={specialRequirements}
         comboData={comboData}
-        extraGuestPrice={extraGuestPrice}
         canConfirmBooking={canConfirmBooking}
         resetRange={resetRange}
         guest={guest}

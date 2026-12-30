@@ -1,12 +1,17 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
 import { CheckCircle2, ArrowRight, Calendar, Home } from "lucide-react";
+import { useReservation } from "@/app/_components/contexts/ReservationContext";
 import retreat from "@/public/retreat.webp";
 
 export default function Page() {
+  const { setRange } = useReservation();
+  useEffect(() => setRange({ from: undefined, to: undefined }), [setRange]);
+
   return (
     <div className="relative min-h-[70vh] flex items-center justify-center overflow-hidden rounded-3xl bg-primary-900/40 backdrop-blur-sm border border-primary-800/50">
       {/* Background Layer with subtle animation */}

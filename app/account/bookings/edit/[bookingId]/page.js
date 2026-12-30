@@ -27,7 +27,6 @@ export default async function Page({ params }) {
       observations: booking.observations,
       hasBreakfast: booking.hasBreakfast,
       totalPrice: booking.totalPrice,
-      accommodationPrice: booking.accommodationPrice,
       extrasPrice: booking.extrasPrice,
       status: booking.status,
       breakfastPrice,

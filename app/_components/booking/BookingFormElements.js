@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReservation } from "../contexts/ReservationContext";
@@ -259,7 +260,6 @@ export default function BookingFormElements({
   backUrl,
   retreats = [],
   dynamicPricing,
-  resetRange,
   bookingValidation,
   guest,
 }) {
@@ -306,13 +306,14 @@ export default function BookingFormElements({
       if (formRef.current) {
         const formData = new FormData(formRef.current);
         const result = await createPackageBooking(formData);
-        if (result?.redirect) {
-          resetRange();
-          router.push(result.redirect);
-        }
+        if (result?.error) toast.error(result.error);
+        // The thank-you page clears the dates. Clearing them here would rewrite
+        // this page's URL and cancel the redirect.
+        if (result?.redirect) router.push(result.redirect);
       }
     } catch (error) {
       console.error("Booking error:", error);
+      toast.error("Failed to submit request. Please try again.");
     } finally {
       setIsSubmitting(false);
       setShowConfirmModal(false);
@@ -325,7 +326,7 @@ export default function BookingFormElements({
     checkOut: formattedCheckOut,
     numNights,
     numGuests,
-    price: dynamicPricing.totalPrice,
+    price: dynamicPricing.totalPrice * numNights,
     retreats: retreats,
   };
 
@@ -494,34 +495,15 @@ export default function BookingFormElements({
         <input
           type="hidden"
           name="startDate"
-          value={range?.from?.toISOString() || ""}
+          value={formattedCheckIn}
         />
         <input
           type="hidden"
           name="endDate"
-          value={range?.to?.toISOString() || ""}
-        />
-        <input
-          type="hidden"
-          name="numNights"
-          value={bookingValidation.nights}
+          value={formattedCheckOut}
         />
         <input type="hidden" name="numGuests" value={numGuests} />
         <input type="hidden" name="packageName" value={packageName} />
-        <input
-          type="hidden"
-          name="totalPrice"
-          value={dynamicPricing.totalPrice}
-        />
-        <input
-          type="hidden"
-          name="accommodationPrice"
-          value={
-            bookingValidation.nights > 0
-              ? dynamicPricing.totalPrice / bookingValidation.nights
-              : 0
-          }
-        />
         <input type="hidden" name="observations" value={specialRequirements} />
 
         {/* Retreat Data as JSON */}

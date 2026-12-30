@@ -62,7 +62,7 @@ function parseIcalData(icalText, property) {
 /**
  * Fetches a single external iCal URL via the Supabase proxy Edge Function.
  */
-async function fetchProxiedIcal(property) {
+async function fetchProxiedIcal(property, { fresh = false } = {}) {
   try {
     const proxyUrl =
       "https://kckngulhvwryekywvutn.supabase.co/functions/v1/fetch-retreat-calendar";
@@ -75,8 +75,10 @@ async function fetchProxiedIcal(property) {
         Authorization: `Bearer ${process.env.SUPABASE_KEY || ""}`,
       },
       body: JSON.stringify({ url: property.icalUrl }),
-      // Don't fully cache, OTAs update often
-      next: { revalidate: 300 },
+      // Don't fully cache, OTAs update often. A new request needs the latest.
+      ...(fresh
+        ? { cache: "no-store", signal: AbortSignal.timeout(8000) }
+        : { next: { revalidate: 300 } }),
     });
 
     if (!response.ok) {
@@ -199,7 +201,7 @@ export async function getUnifiedBookedDates() {
 /**
  * Gets booked dates for a single property by merging internal and external feeds.
  */
-export async function getUnifiedBookedDatesById(id, type) {
+export async function getUnifiedBookedDatesById(id, type, options) {
   try {
     // 1. Fetch internal bookings
     const internalPromise = getBookedDatesById(id, type);
@@ -214,12 +216,15 @@ export async function getUnifiedBookedDatesById(id, type) {
 
     let externalPromise = Promise.resolve([]);
     if (propertyRes.data?.icalUrl) {
-      externalPromise = fetchProxiedIcal({
-        id: propertyRes.data.id,
-        name: propertyRes.data.name,
-        type: type,
-        icalUrl: propertyRes.data.icalUrl,
-      });
+      externalPromise = fetchProxiedIcal(
+        {
+          id: propertyRes.data.id,
+          name: propertyRes.data.name,
+          type: type,
+          icalUrl: propertyRes.data.icalUrl,
+        },
+        options,
+      );
     }
 
     const [internal, external] = await Promise.all([

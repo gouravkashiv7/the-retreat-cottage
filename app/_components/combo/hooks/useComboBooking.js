@@ -19,15 +19,10 @@ export function useComboBooking(retreats, pricing, comboId, extraGuestPrice) {
 
   // Prepare combo data for form submission
   const comboData = retreats.map((retreat) => {
-    const bookingPrice =
-      retreat.regularPrice -
-      Math.round((retreat.regularPrice * retreat.discount) / 100);
-
     return {
       id: retreat.id,
       type: retreat.type,
       ...(retreat.type === "cabin" && { isFull: retreat.isFull }),
-      bookingPrice: bookingPrice,
     };
   });
 

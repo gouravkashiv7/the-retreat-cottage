@@ -21,7 +21,7 @@ export default function BookingForm({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { range, numGuests, updateGuests, setRange, resetRange } =
+  const { range, numGuests, updateGuests, setRange } =
     useReservation();
 
   // Local state for special requirements only
@@ -85,6 +85,8 @@ export default function BookingForm({
   });
 
   const hasDates = !!(range.from && range.to);
+  // Prices are per night until dates are chosen
+  const nights = bookingValidation.nights || 1;
 
   return (
     <div className="bg-primary-900/60 backdrop-blur-md border border-accent-400/20 rounded-2xl shadow-2xl p-6 sticky top-8 transition-all hover:shadow-accent-500/10">
@@ -154,7 +156,7 @@ export default function BookingForm({
               Extra guest premium
             </span>
             <span className="font-semibold text-accent-400 px-2 py-0.5 rounded-lg bg-accent-500/20">
-              +₹{dynamicPricing.extraGuestPremium}
+              +₹{dynamicPricing.extraGuestPremium} / night
             </span>
           </div>
         )}
@@ -195,19 +197,21 @@ export default function BookingForm({
               {dynamicPricing.hasDiscount ? (
                 <>
                   <p className="text-3xl font-black text-accent-500 drop-shadow-sm">
-                    ₹{dynamicPricing.totalPrice}
+                    ₹{dynamicPricing.totalPrice * nights}
                   </p>
                   <p className="text-sm text-primary-400 line-through decoration-red-500/50">
-                    ₹{dynamicPricing.totalOriginalPrice}
+                    ₹{dynamicPricing.totalOriginalPrice * nights}
                   </p>
                 </>
               ) : (
                 <p className="text-3xl font-black text-accent-500 drop-shadow-sm">
-                  ₹{dynamicPricing.totalPrice}
+                  ₹{dynamicPricing.totalPrice * nights}
                 </p>
               )}
               <p className="text-xs text-primary-500 uppercase tracking-widest mt-1">
-                per night
+                {hasDates
+                  ? `for ${nights} ${nights === 1 ? "night" : "nights"}`
+                  : "per night"}
               </p>
             </div>
           </div>
@@ -231,7 +235,6 @@ export default function BookingForm({
         retreats={retreats}
         dynamicPricing={dynamicPricing}
         bookingValidation={bookingValidation}
-        resetRange={resetRange}
         guest={guest}
       />
     </div>

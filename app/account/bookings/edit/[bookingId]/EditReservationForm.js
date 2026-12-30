@@ -10,7 +10,6 @@ export default function EditReservationForm({ bookingId, initialData }) {
     observations: initialObservations,
     hasBreakfast: initialHasBreakfast,
     totalPrice: initialTotalPrice,
-    accommodationPrice: initialAccommodationPrice,
     extrasPrice: initialExtrasPrice,
     status,
     breakfastPrice = 225,
@@ -24,7 +23,9 @@ export default function EditReservationForm({ bookingId, initialData }) {
   // State for calculated prices
   const [extrasPrice, setExtrasPrice] = useState(initialExtrasPrice || 0);
   const [totalPrice, setTotalPrice] = useState(initialTotalPrice || 0);
-  const [accommodationPrice] = useState(initialAccommodationPrice || 0);
+  // Older package bookings saved a nightly figure here, so use the total
+  const accommodationPrice =
+    (initialTotalPrice || 0) - (initialExtrasPrice || 0);
 
   // Calculate prices when breakfast selection changes
   useEffect(() => {
@@ -84,16 +85,8 @@ export default function EditReservationForm({ bookingId, initialData }) {
         className="bg-primary-900 py-8 px-6 sm:px-12 text-lg flex gap-6 flex-col"
         action={updateBooking}
       >
-        {/* ONLY ONE SET OF HIDDEN FIELDS - NO DUPLICATES */}
+        {/* Prices and status are worked out on the server */}
         <input type="hidden" name="bookingId" value={bookingId} />
-        <input
-          type="hidden"
-          name="accommodationPrice"
-          value={accommodationPrice}
-        />
-        <input type="hidden" name="status" value={status} />
-        <input type="hidden" name="totalPrice" value={totalPrice} />
-        <input type="hidden" name="extrasPrice" value={extrasPrice} />
         <input
           type="hidden"
           name="hasBreakfast"

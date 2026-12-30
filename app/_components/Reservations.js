@@ -35,7 +35,7 @@ async function Reservations({ retreat, type }) {
         </div>
         <div className="lg:col-span-2 lg:border-l lg:border-primary-800">
           {session?.user ? (
-            <ReservationForm retreat={retreat} user={session.user} guest={guest} type={type} />
+            <ReservationForm retreat={retreat} user={session.user} guest={guest} type={type} extraGuestPrice={settings.extraGuestPrice} />
           ) : (
             <LoginMessage />
           )}
