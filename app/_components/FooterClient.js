@@ -13,6 +13,14 @@ const navLinks = [
   { href: "/about", label: "About" },
 ];
 
+const stayLinks = [
+  { href: "/stay/large-group-villa-kasauli", label: "Villa for Large Groups" },
+  { href: "/stay/pet-friendly-homestay-kasauli", label: "Pet Friendly Stays" },
+  { href: "/stay/bonfire-karaoke-homestay-kasauli", label: "Bonfire & Karaoke" },
+  { href: "/stay/pure-veg-homestay-kasauli", label: "Pure Veg Homestay" },
+  { href: "/stay/homestay-in-dharampur", label: "Homestay in Dharampur" },
+];
+
 const guideLinks = [
   { href: "/guides/kasauli", label: "Discover Kasauli" },
   { href: "/guides/solan", label: "Discover Solan" },
@@ -135,6 +143,26 @@ export default function FooterClient() {
               </h4>
               <ul className="space-y-1.5">
                 {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-primary-400 hover:text-accent-400 transition-colors duration-200 text-sm flex items-center gap-1.5 group py-0.5"
+                    >
+                      <span className="w-0 group-hover:w-2 h-px bg-accent-500 transition-all duration-200" />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Stays */}
+            <div>
+              <h4 className="text-white font-semibold text-[11px] uppercase tracking-[0.2em] mb-3">
+                Stays
+              </h4>
+              <ul className="space-y-1.5">
+                {stayLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}

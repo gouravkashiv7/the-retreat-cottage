@@ -1,4 +1,5 @@
 import { getCabins, getRooms } from "@/app/_lib/data-service";
+import { landingPages } from "@/app/_lib/landing-pages";
 
 export default async function sitemap() {
   const baseUrl = "https://retreatcottage.in";
@@ -14,6 +15,7 @@ export default async function sitemap() {
     "/refund-policy",
     "/feedback",
     "/host",
+    ...landingPages.map((page) => `/stay/${page.slug}`),
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
