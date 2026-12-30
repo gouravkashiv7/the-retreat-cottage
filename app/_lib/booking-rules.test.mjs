@@ -132,23 +132,24 @@ test("impossible stays are refused", () => {
   refuse({ startDate: null });
 });
 
-test("changing breakfast keeps the rest of the price", () => {
+test("breakfast is charged for every guest and night", () => {
   const booking = {
     numGuests: 2,
     hasBreakfast: false,
+    numNights: 3,
     extrasPrice: 0,
     totalPrice: 8100,
   };
   assert.deepEqual(breakfastUpdate(booking, true, 225), {
     hasBreakfast: true,
-    extrasPrice: 450,
-    totalPrice: 8550,
+    extrasPrice: 1350,
+    totalPrice: 9450,
   });
   const withBreakfast = {
     ...booking,
     hasBreakfast: true,
-    extrasPrice: 450,
-    totalPrice: 8550,
+    extrasPrice: 1350,
+    totalPrice: 9450,
   };
   assert.deepEqual(breakfastUpdate(withBreakfast, false, 225), {
     hasBreakfast: false,

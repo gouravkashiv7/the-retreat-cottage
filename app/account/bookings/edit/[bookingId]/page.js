@@ -24,6 +24,7 @@ export default async function Page({ params }) {
     // Prepare initial data for the client component
     const initialData = {
       numGuests: booking.numGuests,
+      numNights: booking.numNights,
       observations: booking.observations,
       hasBreakfast: booking.hasBreakfast,
       totalPrice: booking.totalPrice,

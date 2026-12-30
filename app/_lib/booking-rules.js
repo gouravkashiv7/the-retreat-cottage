@@ -122,7 +122,9 @@ export function quoteStay({
 // The fields to save when a guest adds or removes breakfast.
 export function breakfastUpdate(booking, wantsBreakfast, breakfastPrice) {
   if (Boolean(booking.hasBreakfast) === wantsBreakfast) return {};
-  const extrasPrice = wantsBreakfast ? booking.numGuests * breakfastPrice : 0;
+  const extrasPrice = wantsBreakfast
+    ? booking.numGuests * booking.numNights * breakfastPrice
+    : 0;
   return {
     hasBreakfast: wantsBreakfast,
     extrasPrice,

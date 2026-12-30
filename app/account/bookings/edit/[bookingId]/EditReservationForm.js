@@ -1,12 +1,14 @@
 "use client";
 
 import { updateBooking } from "@/app/_lib/actions";
-import { useState, useEffect } from "react";
+import { breakfastUpdate } from "@/app/_lib/booking-rules";
+import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
 export default function EditReservationForm({ bookingId, initialData }) {
   const {
     numGuests,
+    numNights,
     observations: initialObservations,
     hasBreakfast: initialHasBreakfast,
     totalPrice: initialTotalPrice,
@@ -20,22 +22,15 @@ export default function EditReservationForm({ bookingId, initialData }) {
     initialHasBreakfast || false
   );
 
-  // State for calculated prices
-  const [extrasPrice, setExtrasPrice] = useState(initialExtrasPrice || 0);
-  const [totalPrice, setTotalPrice] = useState(initialTotalPrice || 0);
+  // Same calculation as the server, so the guest sees what will be saved
+  const { extrasPrice, totalPrice } = {
+    extrasPrice: initialExtrasPrice || 0,
+    totalPrice: initialTotalPrice || 0,
+    ...breakfastUpdate(initialData, hasBreakfast, breakfastPrice || 225),
+  };
   // Older package bookings saved a nightly figure here, so use the total
   const accommodationPrice =
     (initialTotalPrice || 0) - (initialExtrasPrice || 0);
-
-  // Calculate prices when breakfast selection changes
-  useEffect(() => {
-    const breakfastPriceValue = breakfastPrice || 225;
-    const newExtrasPrice = hasBreakfast ? numGuests * breakfastPriceValue : 0;
-    const newTotalPrice = accommodationPrice + newExtrasPrice;
-
-    setExtrasPrice(newExtrasPrice);
-    setTotalPrice(newTotalPrice);
-  }, [hasBreakfast, numGuests, accommodationPrice, breakfastPrice]);
 
   // Status color mapping
   const getStatusColor = (status) => {
@@ -104,7 +99,7 @@ export default function EditReservationForm({ bookingId, initialData }) {
             <span className="text-primary-300">
               Add breakfast for {numGuests} guest{numGuests > 1 ? "s" : ""}?
               <span className="text-accent-400 font-semibold ml-2">
-                (+₹{breakfastPrice || 225} per person)
+                (+₹{breakfastPrice || 225} per person per night)
               </span>
             </span>
           </label>
@@ -158,7 +153,8 @@ export default function EditReservationForm({ bookingId, initialData }) {
 
             <div className="flex justify-between items-center">
               <span className="text-primary-300">
-                Breakfast ({numGuests} guest{numGuests > 1 ? "s" : ""}):
+                Breakfast ({numGuests} guest{numGuests > 1 ? "s" : ""}, {numNights}{" "}
+                night{numNights > 1 ? "s" : ""}):
               </span>
               <span className="text-primary-100 font-semibold">
                 {hasBreakfast ? `₹${extrasPrice}` : "Not selected"}
