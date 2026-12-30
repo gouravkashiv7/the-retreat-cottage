@@ -98,6 +98,9 @@ export default async function FirstFloorBookingPage() {
 
 export async function generateMetadata() {
   return {
+    alternates: {
+      canonical: "/booking/first",
+    },
     title: "First Floor Package Booking | Villa Retreat",
     description:
       "Book the first floor package including 2 wooden cabins. A nature stay with comfort for small groups and families.",

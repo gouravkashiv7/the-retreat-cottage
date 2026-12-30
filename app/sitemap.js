@@ -15,6 +15,9 @@ export default async function sitemap() {
     "/refund-policy",
     "/feedback",
     "/host",
+    "/booking/villa",
+    "/booking/ground",
+    "/booking/first",
     ...landingPages.map((page) => `/stay/${page.slug}`),
   ].map((route) => ({
     url: `${baseUrl}${route}`,

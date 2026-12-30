@@ -98,6 +98,9 @@ export default async function GroundFloorBookingPage() {
 
 export async function generateMetadata() {
   return {
+    alternates: {
+      canonical: "/booking/ground",
+    },
     title: "Ground Floor Package Booking | Villa Retreat",
     description:
       "Book the complete ground floor package including 3 villa rooms. Perfect for groups and families up to 6 guests.",
