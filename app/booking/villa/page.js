@@ -106,3 +106,11 @@ export default async function VillaPackageBookingPage() {
     </BookingLayout>
   );
 }
+
+export async function generateMetadata() {
+  return {
+    title: "Complete Villa Package Booking | Villa Retreat",
+    description:
+      "Book the entire property: all villa rooms and wooden cabins, with exclusive access for large groups and events.",
+  };
+}

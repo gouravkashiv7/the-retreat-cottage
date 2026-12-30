@@ -7,7 +7,7 @@ export const metadata = {
   alternates: {
     canonical: "/guides",
   },
-  title: "Local Travel Guides | Explore Kasauli & Solan | The Retreat Cottage",
+  title: "Local Travel Guides | Explore Kasauli & Solan",
   description:
     "Discover the best of Himachal Pradesh with our curated travel guides. Explore Kasauli's colonial charm and Solan's spiritual wonders.",
   keywords: [

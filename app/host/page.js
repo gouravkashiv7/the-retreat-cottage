@@ -21,7 +21,7 @@ export const metadata = {
   alternates: {
     canonical: "/host",
   },
-  title: "Meet Your Host | Balvinder Kashiv | The Retreat Cottage",
+  title: "Meet Your Host | Balvinder Kashiv",
   description: "Learn about the heart behind The Retreat Cottage. Meet Balvinder Kashiv, a retired Indian Army JCO with 28+ years of dedicated service.",
 };
 

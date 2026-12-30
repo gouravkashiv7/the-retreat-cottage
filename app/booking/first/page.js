@@ -95,3 +95,11 @@ export default async function FirstFloorBookingPage() {
     </BookingLayout>
   );
 }
+
+export async function generateMetadata() {
+  return {
+    title: "First Floor Package Booking | Villa Retreat",
+    description:
+      "Book the first floor package including 2 wooden cabins. A nature stay with comfort for small groups and families.",
+  };
+}

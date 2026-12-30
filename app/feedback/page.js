@@ -7,7 +7,7 @@ export const metadata = {
   alternates: {
     canonical: "/feedback",
   },
-  title: "Guest Feedback | Your Experience Matters | The Retreat Cottage",
+  title: "Guest Feedback | Your Experience Matters",
   description:
     "Read what our guests have to say about their stay at The Retreat Cottage. Share your own experience and help us grow.",
 };
