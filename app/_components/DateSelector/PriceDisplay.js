@@ -1,8 +1,8 @@
-import { differenceInDays } from "date-fns";
+import { differenceInCalendarDays } from "date-fns";
 
 function PriceDisplay({ range, retreat, settings, type, numGuests }) {
   const { regularPrice, discount: discountPercentage } = retreat;
-  const numNights = differenceInDays(range?.to, range?.from);
+  const numNights = differenceInCalendarDays(range?.to, range?.from);
   const discount = Math.round((regularPrice * discountPercentage) / 100);
 
   // Calculate base cabin price (for 1-2 guests)

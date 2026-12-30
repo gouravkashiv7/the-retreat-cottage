@@ -13,12 +13,13 @@ function parseIcalData(icalText, property) {
   while ((match = veventRegex.exec(icalText)) !== null) {
     const eventContent = match[0];
 
-    // Support both DTSTART;VALUE=DATE:20260303 and DTSTART:20260303T120000Z formats
+    // Supports DTSTART;VALUE=DATE:20260303, DTSTART:20260303T120000Z and
+    // DTSTART;TZID=Asia/Kolkata:20260303T140000
     const startMatch = eventContent.match(
-      /DTSTART(?:;VALUE=DATE)?:?\s*(\d{4})(\d{2})(\d{2})/,
+      /DTSTART[^:\r\n]*:\s*(\d{4})(\d{2})(\d{2})/,
     );
     const endMatch = eventContent.match(
-      /DTEND(?:;VALUE=DATE)?:?\s*(\d{4})(\d{2})(\d{2})/,
+      /DTEND[^:\r\n]*:\s*(\d{4})(\d{2})(\d{2})/,
     );
     const summaryMatch = eventContent.match(/SUMMARY:(.*)/i);
 
@@ -61,61 +62,12 @@ function parseIcalData(icalText, property) {
 
 /**
  * Fetches a single external iCal URL via the Supabase proxy Edge Function.
+ * Returns no bookings if it fails, so the date pickers still load.
  */
-async function fetchProxiedIcal(property, { fresh = false } = {}) {
+async function fetchProxiedIcal(property) {
   try {
-    const proxyUrl =
-      "https://kckngulhvwryekywvutn.supabase.co/functions/v1/fetch-retreat-calendar";
-
-    const response = await fetch(proxyUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: process.env.SUPABASE_KEY || "",
-        Authorization: `Bearer ${process.env.SUPABASE_KEY || ""}`,
-      },
-      body: JSON.stringify({ url: property.icalUrl }),
-      // Don't fully cache, OTAs update often. A new request needs the latest.
-      ...(fresh
-        ? { cache: "no-store", signal: AbortSignal.timeout(8000) }
-        : { next: { revalidate: 300 } }),
-    });
-
-    if (!response.ok) {
-      console.warn(
-        `[fetchProxiedIcal] Proxy failed for ${property.type} #${property.id}: ${response.status}`,
-      );
-      return [];
-    }
-
-    const data = await response.text();
-    let icalText = data;
-
-    // The proxy might return JSON if there's an error object, or raw text if successful.
-    // And sometimes base64 encoded strings
-    try {
-      const parsedData = JSON.parse(data);
-      if (parsedData.error) {
-        throw new Error(parsedData.error);
-      }
-      if (parsedData.text) {
-        icalText = parsedData.text;
-      }
-    } catch (e) {
-      // If it's not JSON, it might just be the raw text calendar data
-    }
-
-    // Handle base64 encoded data URI
-    if (icalText.startsWith("data:text/calendar;base64,")) {
-      const base64Data = icalText.split(",")[1];
-      if (typeof atob === "function") {
-        icalText = atob(base64Data);
-      } else {
-        icalText = Buffer.from(base64Data, "base64").toString("utf8");
-      }
-    }
-
-    return parseIcalData(icalText, property);
+    // Don't fully cache, OTAs update often
+    return await loadExternalBookings(property, { next: { revalidate: 300 } });
   } catch (err) {
     console.error(
       `[fetchProxiedIcal] Error fetching ${property.type} #${property.id}:`,
@@ -123,6 +75,50 @@ async function fetchProxiedIcal(property, { fresh = false } = {}) {
     );
     return [];
   }
+}
+
+/**
+ * Reads the latest external bookings for one property. Throws if the calendar
+ * cannot be read, so the caller never mistakes a failure for free dates.
+ */
+export async function getFreshExternalBookings(property) {
+  if (!property.icalUrl) return [];
+  return loadExternalBookings(property, { cache: "no-store" });
+}
+
+async function loadExternalBookings(property, cacheOptions) {
+  const proxyUrl =
+    "https://kckngulhvwryekywvutn.supabase.co/functions/v1/fetch-retreat-calendar";
+
+  const response = await fetch(proxyUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: process.env.SUPABASE_KEY || "",
+      Authorization: `Bearer ${process.env.SUPABASE_KEY || ""}`,
+    },
+    body: JSON.stringify({ url: property.icalUrl }),
+    signal: AbortSignal.timeout(8000),
+    ...cacheOptions,
+  });
+  if (!response.ok) throw new Error(`Proxy returned ${response.status}`);
+
+  // The proxy returns raw text, or JSON holding the text or an error
+  let icalText = await response.text();
+  try {
+    icalText = JSON.parse(icalText).text || icalText;
+  } catch {
+    // Not JSON, so it is already the calendar text
+  }
+
+  if (icalText.startsWith("data:text/calendar;base64,")) {
+    icalText = Buffer.from(icalText.split(",")[1], "base64").toString("utf8");
+  }
+  if (!icalText.includes("BEGIN:VCALENDAR")) {
+    throw new Error("The response is not a calendar");
+  }
+
+  return parseIcalData(icalText, property);
 }
 
 /**
@@ -201,7 +197,7 @@ export async function getUnifiedBookedDates() {
 /**
  * Gets booked dates for a single property by merging internal and external feeds.
  */
-export async function getUnifiedBookedDatesById(id, type, options) {
+export async function getUnifiedBookedDatesById(id, type) {
   try {
     // 1. Fetch internal bookings
     const internalPromise = getBookedDatesById(id, type);
@@ -216,15 +212,12 @@ export async function getUnifiedBookedDatesById(id, type, options) {
 
     let externalPromise = Promise.resolve([]);
     if (propertyRes.data?.icalUrl) {
-      externalPromise = fetchProxiedIcal(
-        {
-          id: propertyRes.data.id,
-          name: propertyRes.data.name,
-          type: type,
-          icalUrl: propertyRes.data.icalUrl,
-        },
-        options,
-      );
+      externalPromise = fetchProxiedIcal({
+        id: propertyRes.data.id,
+        name: propertyRes.data.name,
+        type: type,
+        icalUrl: propertyRes.data.icalUrl,
+      });
     }
 
     const [internal, external] = await Promise.all([

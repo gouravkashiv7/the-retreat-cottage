@@ -23,7 +23,8 @@ export function toStayDay(value) {
   const hasZone = /(Z|[+-]\d{2}(:?\d{2})?)$/.test(text);
   const time = new Date(hasZone ? text : `${text}Z`).getTime();
   if (Number.isNaN(time)) return null;
-  return new Date(time + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const day = new Date(time + IST_OFFSET_MS).toISOString().split("T")[0];
+  return day.length === 10 ? day : null;
 }
 
 function nightsBetween(startDay, endDay) {
@@ -59,11 +60,20 @@ export function quoteStay({
   numGuests,
   extraGuestPrice,
   fullCabinIds = [],
+  today = "",
+  minNights = 1,
+  maxNights = Infinity,
 }) {
   const start = toStayDay(startDate);
   const end = toStayDay(endDate);
-  if (!start || !end || start >= end) {
+  if (!start || !end || start >= end || start < today) {
     throw new BookingError("Please choose valid check-in and check-out dates.");
+  }
+  const numNights = nightsBetween(start, end);
+  if (numNights < minNights || numNights > maxNights) {
+    throw new BookingError(
+      `Stays must be between ${minNights} and ${maxNights} nights.`,
+    );
   }
   if (units.length === 0) {
     throw new BookingError("Please choose at least one room or cabin.");
@@ -95,7 +105,6 @@ export function quoteStay({
       isFull,
     };
   });
-  const numNights = nightsBetween(start, end);
   const nightlyTotal = pricedUnits.reduce(
     (sum, unit) => sum + unit.pricePerNight,
     0,

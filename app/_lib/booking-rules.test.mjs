@@ -177,3 +177,37 @@ test("food orders use menu prices, not submitted ones", () => {
     assert.throws(() => orderLines(menu, [item]));
   assert.throws(() => orderLines(menu, []));
 });
+
+test("a stay cannot start in the past", () => {
+  const quote = (startDate, endDate) => () =>
+    quoteStay({
+      ...stay,
+      units: [room3],
+      numGuests: 2,
+      startDate,
+      endDate,
+      today: "2026-12-30",
+    });
+  assert.throws(quote("2026-12-29", "2026-12-31"), /valid check-in/);
+  assert.doesNotThrow(quote("2026-12-30", "2026-12-31"));
+});
+
+test("a stay must respect the minimum and maximum length", () => {
+  const quote = (endDate) => () =>
+    quoteStay({
+      ...stay,
+      units: [room3],
+      numGuests: 2,
+      startDate: "2027-01-10",
+      endDate,
+      minNights: 2,
+      maxNights: 5,
+    });
+  assert.throws(quote("2027-01-11"), /between 2 and 5 nights/);
+  assert.throws(quote("2037-01-11"), /between 2 and 5 nights/);
+  assert.doesNotThrow(quote("2027-01-12"));
+});
+
+test("a date with an unusual year is not a valid day", () => {
+  assert.equal(toStayDay("+012027-01-01T00:00:00Z"), null);
+});

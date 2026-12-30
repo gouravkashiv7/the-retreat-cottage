@@ -21,8 +21,13 @@ export default function BookingForm({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { range, numGuests, updateGuests, setRange } =
+  const { range, numGuests: chosenGuests, updateGuests, setRange } =
     useReservation();
+  // The count can come from another page and not be allowed here
+  const numGuests =
+    !guestOptions || guestOptions.includes(chosenGuests)
+      ? chosenGuests
+      : guestOptions[0];
 
   // Local state for special requirements only
   const [specialRequirements, setSpecialRequirements] = useState("");

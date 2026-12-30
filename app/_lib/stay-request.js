@@ -1,9 +1,15 @@
 import { auth } from "./auth";
 import { sanitizeObservations } from "./booking-helpers";
-import { BookingError, hasStayConflict, quoteStay } from "./booking-rules";
+import {
+  BookingError,
+  hasStayConflict,
+  quoteStay,
+  toStayDay,
+} from "./booking-rules";
 import { getSettings } from "./data-service";
+import { getBookedDatesById } from "./dates";
 import { sendBookingEmail } from "./email";
-import { getUnifiedBookedDatesById } from "./live-availability";
+import { getFreshExternalBookings } from "./live-availability";
 import { supabaseAdmin } from "./supabase";
 
 const GENERIC_ERROR =
@@ -27,7 +33,7 @@ export async function createStayRequest({
     if (!session?.user) throw new BookingError("Please sign in first.");
     const { guestId, name: guestName, email: guestEmail } = session.user;
 
-    const [units, { extraGuestPrice }] = await Promise.all([
+    const [units, settings] = await Promise.all([
       loadUnits(requestedUnits),
       getSettings(),
     ]);
@@ -36,14 +42,28 @@ export async function createStayRequest({
       startDate,
       endDate,
       numGuests,
-      extraGuestPrice,
+      extraGuestPrice: settings.extraGuestPrice,
       fullCabinIds,
+      today: toStayDay(new Date()),
+      minNights: settings.minBookingLength || 1,
+      maxNights: settings.maxBookingLength || Infinity,
     });
 
+    // If a travel site cannot be reached the request is still saved, because
+    // staff confirm every stay, but the owner is told which units to check.
+    const uncheckedUnits = [];
     const bookedDates = await Promise.all(
-      units.map(({ id, type }) =>
-        getUnifiedBookedDatesById(id, type, { fresh: true }),
-      ),
+      units.map(async (unit) => {
+        const [own, external] = await Promise.all([
+          getBookedDatesById(unit.id, unit.type),
+          getFreshExternalBookings(unit).catch((error) => {
+            console.error(`Calendar check failed: ${unit.name}`, error);
+            uncheckedUnits.push(unit);
+            return [];
+          }),
+        ]);
+        return [...own, ...external];
+      }),
     );
     const isTaken = bookedDates.some((bookings) =>
       hasStayConflict(bookings, quote.startDate, quote.endDate, guestId),
@@ -72,6 +92,7 @@ export async function createStayRequest({
       numGuests,
       guestId,
       bookedItems: quote.units,
+      uncheckedUnits,
     });
 
     return { success: true, redirect: "/retreats/thankyou" };
@@ -88,7 +109,7 @@ async function loadUnits(requestedUnits) {
     if (ids.length === 0) return [];
     const { data, error } = await supabaseAdmin
       .from(table)
-      .select("id, regularPrice, discount, maxCapacity")
+      .select("id, name, regularPrice, discount, icalUrl")
       .in("id", ids);
     if (error) throw error;
     return data.map((unit) => ({ ...unit, type }));

@@ -43,7 +43,12 @@ export async function sendBookingEmail(bookingDetails) {
     guestPhone,
     guestId,
     bookedItems = [], // Array of { name, type } or just strings
+    uncheckedUnits = [], // Units whose travel-site calendar could not be read
   } = bookingDetails;
+
+  const uncheckedList = uncheckedUnits
+    .map((unit) => `${unit.type === "cabin" ? "Cabin" : "Room"} #${unit.id}`)
+    .join(", ");
 
   const itemsList = bookedItems.length > 0 
     ? bookedItems.map(item => typeof item === 'string' ? item : `${item.type === 'cabin' ? 'Cabin' : 'Room'} #${item.id}`).join(", ")
@@ -137,11 +142,12 @@ export async function sendBookingEmail(bookingDetails) {
   const adminMailOptions = {
     from: `"TRC Booking Alert" <${process.env.EMAIL_USER}>`,
     to: ADMIN_EMAILS.join(", "),
-    subject: `🚨 New Reservation Request: ${packageName}`,
+    subject: `${uncheckedList ? "⚠️ CHECK DATES - " : "🚨 "}New Reservation Request: ${packageName}`,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; padding: 20px; border: 1px solid #eee;">
         <h2 style="color: #c9a050;">New Booking Generated</h2>
         <p>A new reservation request has been received with status: <strong>UNCONFIRMED</strong></p>
+        ${uncheckedList ? `<p style="color: #dc2626;"><strong>We could not read the travel-site calendar for ${uncheckedList}. Check MakeMyTrip and Goibibo before you confirm these dates.</strong></p>` : ""}
         
         <h3 style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">Guest Details</h3>
         <p><strong>Name:</strong> ${guestName}</p>

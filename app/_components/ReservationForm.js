@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { differenceInDays, format } from "date-fns";
+import { differenceInCalendarDays, format } from "date-fns";
 import { createBooking, updateGuestPhone } from "../_lib/actions";
 import { useReservation } from "@/app/_components/contexts/ReservationContext";
 import { useForm } from "react-hook-form";
@@ -244,7 +244,7 @@ function ReservationForm({ retreat, user, guest, type, extraGuestPrice }) {
   const startDate = range?.from || null;
   const endDate = range?.to || null;
   const numNights =
-    startDate && endDate ? differenceInDays(endDate, startDate) : 0;
+    startDate && endDate ? differenceInCalendarDays(endDate, startDate) : 0;
   const extraGuests = type === "cabin" ? Math.max(0, numGuests - 2) : 0;
   const accommodationPrice =
     numNights * (regularPrice - discount + extraGuests * extraGuestPrice);
