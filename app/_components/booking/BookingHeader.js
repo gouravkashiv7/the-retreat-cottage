@@ -30,7 +30,7 @@ export default function BookingHeader({
       {/* Luxury Card Style - Compact */}
       <div
         id="booking-calendar"
-        className="relative mb-4 sm:mb-6 group mx-2 sm:mx-0 scroll-mt-24"
+        className="relative mb-4 sm:mb-6 group scroll-mt-24"
       >
         {/* Golden glow effect */}
         <div className="absolute -inset-0.5 sm:-inset-1 bg-linear-to-r from-gold-500 to-yellow-200 rounded-xl sm:rounded-2xl blur opacity-20 sm:opacity-30 group-hover:opacity-40 transition duration-1000"></div>
@@ -82,7 +82,7 @@ export default function BookingHeader({
       </div>
 
       {/* Description & Stats Section - Compact */}
-      <div className="bg-accent-500/10 border border-accent-400/30 rounded-xl p-3 sm:p-4 max-w-4xl mx-2 sm:mx-auto">
+      <div className="bg-accent-500/10 border border-accent-400/30 rounded-xl p-3 sm:p-4 max-w-4xl mx-auto">
         <p className="text-sm sm:text-base text-accent-300 font-bold mb-3">
           {description}
         </p>

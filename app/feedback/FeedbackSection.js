@@ -31,7 +31,7 @@ export default function FeedbackSection({ initialFeedbacks = [] }) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-6 font-primary">
+    <div className="max-w-4xl mx-auto sm:px-6 font-primary">
       <div className="flex items-center gap-4 mb-10 border-b border-white/10 pb-6">
         <MessageSquare className="h-8 w-8 text-accent-500" />
         <h3 className="text-2xl sm:text-3xl font-black text-white px-2">
@@ -40,7 +40,7 @@ export default function FeedbackSection({ initialFeedbacks = [] }) {
       </div>
 
       {/* Feedback Form */}
-      <div className="mb-20 bg-primary-900/40 backdrop-blur-md rounded-3xl border border-white/5 p-10 shadow-2xl relative overflow-hidden group">
+      <div className="mb-20 bg-primary-900/40 backdrop-blur-md rounded-3xl border border-white/5 p-6 sm:p-10 shadow-2xl relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 text-white/5 pointer-events-none group-hover:text-accent-500/10 transition-colors">
             <MessageSquare className="h-24 w-24" />
         </div>
