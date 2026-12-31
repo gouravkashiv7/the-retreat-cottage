@@ -14,7 +14,7 @@ function Logo() {
         <div className="absolute inset-0 bg-accent-400 blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 rounded-full" />
         <Image
           style={{
-            filter: "saturate(7)",
+            filter: "brightness(0) invert(1)",
           }}
           src={logo}
           height="60"

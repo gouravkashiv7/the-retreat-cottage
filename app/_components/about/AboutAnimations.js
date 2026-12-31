@@ -90,7 +90,7 @@ export function ReviewCard({ review }) {
     >
       <div className="flex gap-0.5">
         {[...Array(review.rating)].map((_, i) => (
-          <span key={i} className="text-yellow-400 text-sm">
+          <span key={i} className="text-accent-400 text-sm">
             ★
           </span>
         ))}

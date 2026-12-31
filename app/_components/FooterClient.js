@@ -89,10 +89,10 @@ export default function FooterClient() {
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
           variants={stagger}
-          className="flex flex-col lg:flex-row gap-10 lg:gap-16"
+          className="flex flex-col lg:flex-row gap-10 lg:gap-8 xl:gap-12"
         >
           {/* Brand */}
-          <m.div variants={fadeIn} className="lg:max-w-xs shrink-0">
+          <m.div variants={fadeIn} className="lg:max-w-48 xl:max-w-xs shrink-0">
             <Link href="/" className="inline-block group mb-3">
               <h3 className="text-xl font-semibold text-white group-hover:text-accent-400 transition-colors duration-300 leading-none">
                 The Retreat
@@ -134,7 +134,7 @@ export default function FooterClient() {
           {/* Nav + Legal */}
           <m.div
             variants={fadeIn}
-            className="flex gap-12 sm:gap-16 flex-wrap flex-1"
+            className="flex gap-12 lg:gap-8 xl:gap-12 flex-wrap flex-1"
           >
             {/* Navigation */}
             <div>

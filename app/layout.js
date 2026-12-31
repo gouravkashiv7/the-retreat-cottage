@@ -1,7 +1,7 @@
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
 import "@/app/_styles/globals.css";
-import { Josefin_Sans } from "next/font/google";
+import { Josefin_Sans, Playfair_Display } from "next/font/google";
 import { ReservationProvider } from "@/app/_components/contexts/ReservationContext";
 import { FramerProvider } from "./_components/contexts/FramerProvider";
 import NextAuthSessionProvider from "./_components/contexts/SessionProvider";
@@ -15,6 +15,13 @@ const josefin = Josefin_Sans({
   subsets: ["latin"],
   display: "swap",
   preload: false,
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-playfair",
 });
 
 export const metadata = {
@@ -67,7 +74,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${josefin.className} bg-primary-950 text-primary-100 min-h-screen flex flex-col antialiased relative`}
+        className={`${josefin.className} ${playfair.variable} bg-primary-950 text-primary-100 min-h-screen flex flex-col antialiased relative`}
       >
         <NextAuthSessionProvider>
           <FramerProvider>

@@ -16,7 +16,7 @@ export default function DesktopNavigation({ session }) {
 
   return (
     <ul
-      className="hidden md:flex gap-4 lg:gap-8 items-center"
+      className="hidden md:flex gap-4 lg:gap-2 xl:gap-6 items-center"
       onMouseLeave={() => setHoveredPath(null)}
     >
       {navLinks.map((link, idx) => (

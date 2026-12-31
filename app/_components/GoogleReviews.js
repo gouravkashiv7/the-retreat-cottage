@@ -9,12 +9,12 @@ export default function GoogleReviews({ data }) {
   const { rating, count, url, reviews } = data;
 
   return (
-    <section className="max-w-7xl mx-auto px-4">
+    <section className="max-w-7xl mx-auto">
       <FadeUp className="text-center mb-16">
         <span className="text-accent-500 font-bold tracking-[0.3em] uppercase text-xs block mb-4">
           Guest Testimonials
         </span>
-        <h2 className="text-4xl md:text-5xl text-white font-medium mb-6">
+        <h2 className="font-display text-4xl md:text-5xl text-white font-medium mb-6">
           Cherished <span className="italic">Memories</span>
         </h2>
         <div className="flex items-center justify-center gap-3">
@@ -30,7 +30,7 @@ export default function GoogleReviews({ data }) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary-300 font-light underline underline-offset-4 decoration-white/20 hover:text-accent-400 transition-colors"
+            className="text-primary-300 underline underline-offset-4 decoration-white/20 hover:text-accent-400 transition-colors"
           >
             {rating.toFixed(1)} on Google · {count} reviews
           </a>

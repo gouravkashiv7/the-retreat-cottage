@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import retreat from "@/public/retreat.webp";
-import { m, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import track from "@/public/track.png";
+import { m, useReducedMotion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { 
   ArrowRight, 
   UtensilsCrossed, 
@@ -15,23 +16,24 @@ import {
   TrainFront,
   ChevronDown,
   Star,
+  Car,
   Compass,
   MessageCircle
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useId, useState } from "react";
 
 const Feature = ({ icon: Icon, title, description }) => (
   <m.div 
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="flex flex-col items-center p-8 rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-accent-500/30 transition-all duration-500 group"
+    className="flex flex-col items-center p-4 sm:p-8 rounded-3xl sm:rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-accent-500/30 transition-all duration-500 group"
   >
-    <div className="h-16 w-16 rounded-2xl bg-accent-500/10 flex items-center justify-center text-accent-500 mb-6 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-primary-950 transition-all duration-300">
-      <Icon className="h-8 w-8" />
+    <div className="h-11 w-11 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl bg-accent-500/10 flex items-center justify-center text-accent-500 mb-3 sm:mb-6 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-primary-950 transition-all duration-300">
+      <Icon className="h-6 w-6 sm:h-8 sm:w-8" />
     </div>
-    <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{title}</h3>
-    <p className="text-primary-300 text-sm leading-relaxed text-center font-light">
+    <h3 className="text-base sm:text-xl font-bold text-white mb-1.5 sm:mb-3 tracking-tight text-center">{title}</h3>
+    <p className="text-primary-300 text-sm sm:text-base leading-snug sm:leading-relaxed text-center">
       {description}
     </p>
   </m.div>
@@ -39,23 +41,28 @@ const Feature = ({ icon: Icon, title, description }) => (
 
 const FAQItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const answerId = useId();
   return (
     <div className="border-b border-white/10 overflow-hidden">
       <button 
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={answerId}
         className="w-full py-6 flex items-center justify-between text-left group"
       >
         <span className="text-lg font-medium text-white group-hover:text-accent-400 transition-colors">
           {question}
         </span>
-        <ChevronDown className={`h-5 w-5 text-accent-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`h-5 w-5 shrink-0 text-accent-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       <m.div 
+        id={answerId}
+        inert={!isOpen}
         initial={false}
         animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
         className="overflow-hidden"
       >
-        <p className="pb-6 text-primary-300 font-light leading-relaxed whitespace-pre-wrap">
+        <p className="pb-6 text-primary-300 leading-relaxed whitespace-pre-wrap">
           {answer}
         </p>
       </m.div>
@@ -63,12 +70,13 @@ const FAQItem = ({ question, answer }) => {
   );
 };
 
-export default function Home({ reviews }) {
+export default function Home({ rating, stays, reviews }) {
   const { scrollY } = useScroll();
+  const reduceMotion = useReducedMotion();
 
-  const y = useTransform(scrollY, [0, 500], [0, 200]);
+  const y = useTransform(scrollY, [0, 500], [0, reduceMotion ? 0 : 200]);
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const scale = useTransform(scrollY, [0, 500], [1.05, 1.15]);
+  const scale = useTransform(scrollY, [0, 500], [1.05, reduceMotion ? 1.05 : 1.15]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -105,28 +113,28 @@ export default function Home({ reviews }) {
 
   const faqData = [
     {
+      question: "What are the check-in and check-out timings?",
+      answer: "Standard check-in is at 2:00 PM and check-out is at 11:00 AM. Please contact us for any early check-in or late check-out requests (subject to availability)."
+    },
+    {
       question: "What is the total guest capacity?",
       answer: "We can accommodate up to 15 guests total (12 adults + children).\n\nMax adult capacity is 12 (in 5 king beds + 2 extra mattresses). Children 9 and below stay for free (limit 1 per room)."
-    },
-    {
-      question: "Can we play music at the villa?",
-      answer: "Yes, absolutely! Unlike hotels, we allow our guests to play music and enjoy Karaoke on our private sound system. To respect the valley's tranquility, we ask that music be turned down by 10 PM."
-    },
-    {
-      question: "Are pets allowed?",
-      answer: "Yes! Pets are allowed when you book an entire floor or the full villa. This ensures privacy for you and your pets."
     },
     {
       question: "What are the dining options?",
       answer: "We operate a Pure Veg kitchen. We offer delicious, home-cooked vegetarian meals tailored to your preferences."
     },
     {
-      question: "What about parking and accessibility?",
-      answer: "We have dedicated parking space right beside the villa that can accommodate 4-5 cars. The property is conveniently located just 500 metres from the National Highway (NH), offering easy access while maintaining mountain peace."
+      question: "Are pets allowed?",
+      answer: "Yes! Pets are allowed when you book an entire floor or the full villa. This ensures privacy for you and your pets."
     },
     {
-      question: "What are the check-in and check-out timings?",
-      answer: "Standard check-in is at 2:00 PM and check-out is at 11:00 AM. Please contact us for any early check-in or late check-out requests (subject to availability)."
+      question: "Can we play music at the villa?",
+      answer: "Yes, absolutely! Unlike hotels, we allow our guests to play music and enjoy Karaoke on our private sound system. To respect the valley's tranquility, we ask that music be turned down by 10 PM."
+    },
+    {
+      question: "What about parking and accessibility?",
+      answer: "We have dedicated parking space right beside the villa that can accommodate 4-5 cars. The property is conveniently located just 500 metres from the National Highway (NH), offering easy access while maintaining mountain peace."
     },
     {
       question: "How do you handle the cold mountain winters?",
@@ -175,14 +183,8 @@ export default function Home({ reviews }) {
     url: "https://www.retreatcottage.in/",
   };
 
-  const [shuffledFaqs, setShuffledFaqs] = useState(faqData);
-  
-  useEffect(() => {
-    setShuffledFaqs([...faqData].sort(() => Math.random() - 0.5));
-  }, []);
-
   const [showAll, setShowAll] = useState(false);
-  const visibleFaqs = showAll ? shuffledFaqs : shuffledFaqs.slice(0, 5);
+  const visibleFaqs = showAll ? faqData : faqData.slice(0, 5);
 
   return (
     <main className="relative min-h-svh bg-primary-950 selection:bg-accent-500 selection:text-primary-950">
@@ -205,7 +207,7 @@ export default function Home({ reviews }) {
         className="fixed inset-0 z-0 h-full w-full pointer-events-none"
       >
         <div className="absolute inset-0 bg-linear-to-b from-primary-950/80 via-primary-950/40 to-primary-950 z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(12,17,29,0.4)_100%)] z-11" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,28,36,0.5)_60%,transparent_100%)] z-11" />
         <Image
           src={retreat}
           fill
@@ -222,16 +224,16 @@ export default function Home({ reviews }) {
         <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-6xl w-full"
         >
           <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 1 }}
+            transition={{ duration: 0.5 }}
             className="mb-6 md:mb-10"
           >
-            <h1 className="inline-block text-accent-400 font-bold tracking-[0.4em] uppercase text-[10px] sm:text-xs mb-4 bg-accent-500/10 px-6 py-2 rounded-full border border-accent-500/20 backdrop-blur-xl">
+            <h1 className="inline-block text-accent-300 font-bold tracking-[0.4em] uppercase text-[10px] sm:text-xs mb-4 bg-accent-500/10 px-6 py-2 rounded-full border border-accent-500/20 backdrop-blur-xl">
               Pure Veg Luxury Homestay Near Kasauli
             </h1>
           </m.div>
@@ -239,28 +241,47 @@ export default function Home({ reviews }) {
           <m.p
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-6xl sm:text-8xl md:text-9xl text-white font-normal mb-10 tracking-tighter leading-[0.85] drop-shadow-2xl"
+            transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display text-6xl sm:text-7xl md:text-8xl text-white font-normal mb-8 tracking-tight leading-none drop-shadow-2xl"
           >
             Escape into <br />
-            <span className="italic font-light text-accent-200">The Wild.</span>
+            <span className="italic text-accent-200">The Wild.</span>
           </m.p>
 
           <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1.5 }}
-            className="text-primary-100/90 text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-14 font-light leading-relaxed drop-shadow-lg"
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="text-primary-100/90 text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-4 leading-relaxed drop-shadow-lg"
           >
             A 5-bedroom private villa for up to 12 adults (Max 15 guests). 
             Enjoy Music, Karaoke, and majestic Himalayan views.
           </m.p>
 
+          {rating && (
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="mb-8"
+            >
+              <a
+                href={rating.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-2.5 text-white hover:text-accent-200 transition-colors"
+              >
+                <Star className="h-5 w-5 text-accent-400 fill-accent-400" />
+                {rating.rating.toFixed(1)} on Google · {rating.count} reviews
+              </a>
+            </m.div>
+          )}
+
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.4, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-8"
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8"
           >
             <Link
               href="/retreats"
@@ -284,82 +305,95 @@ export default function Home({ reviews }) {
         </m.div>
       </section>
 
+      {/* Full-width backdrop so no box edges show against the page */}
+      <div className="relative z-30 shadow-[0_0_0_100vmax_var(--color-primary-950)] [clip-path:inset(0_-100vmax)]">
+        {stays}
+
       {/* Features Section - Why Homestay? */}
-      <section className="relative z-30 bg-primary-950 py-32 px-4 shadow-[0_-100px_100px_rgba(12,17,29,1)]">
+      <section className="relative z-30 bg-primary-950 py-16 sm:py-24 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-6xl text-white font-medium mb-8">
-              Why Choose <span className="text-accent-400 italic font-light">The Homestay Experience?</span>
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="font-display text-4xl md:text-5xl text-white font-medium mb-5">
+              Why Choose <span className="text-accent-400 italic">The Homestay Experience?</span>
             </h2>
-            <p className="text-primary-300 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="text-primary-300 text-lg max-w-2xl mx-auto leading-relaxed">
               Ditch the generic hotel floors. Experience a private sanctuary tailored to your group's pace.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8">
             <Feature 
               icon={UtensilsCrossed} 
               title="Pure Veg Kitchen" 
-              description="Highest standards of hygiene and taste with personalized vegetarian home-cooked meals." 
+              description="Fresh, home-cooked vegetarian meals made to your taste." 
             />
             <Feature 
               icon={Users} 
               title="Group Sanctuary" 
-              description="Ideal for up to 12 adults. Total absolute capacity of 15 guests including children." 
+              description="Book the full villa and all five bedrooms are yours." 
             />
             <Feature 
               icon={Music} 
               title="Music & Karaoke" 
-              description="Enjoy music and Karaoke on our private sound system until 10 PM." 
+              description="Sing along on our private sound system until 10 PM." 
             />
             <Feature 
               icon={Flame} 
               title="Bonfire & BBQ" 
-              description="Unwind around a warm bonfire with customized barbecue grills under the stars." 
+              description="Warm up by the fire with a barbecue under the stars." 
             />
             <Feature 
               icon={PawPrint} 
               title="Pet Friendly" 
-              description="Pets are welcome for Floor and Full Villa bookings. Your furry friends deserve a holiday too!" 
+              description="Pets are welcome when you book a floor or the full villa." 
             />
             <Feature 
               icon={TrainFront} 
               title="Heritage Vibe" 
-              description="Located right near the heritage toy train trail—perfect for long nature walks." 
+              description="The toy train track is a short 200m walk away." 
             />
             <Feature 
               icon={Wifi} 
               title="High-Speed Wi-Fi" 
-              description="Reliable high-quality fiber connectivity for workations and seamless streaming." 
+              description="Fast fiber internet for work and streaming." 
             />
             <Feature 
-              icon={ArrowRight} 
-              title="Children Policy" 
-              description="Children 9 and below stay for free (limit 1 per room). Maximum of 15 guests total." 
+              icon={Car} 
+              title="On-site Parking" 
+              description="Space for 4-5 cars right beside the villa." 
             />
           </div>
         </div>
       </section>
 
+      </div>
+
       {/* Local Guides Link Section */}
-      <section className="relative z-30 bg-primary-950 py-24 px-4 overflow-hidden">
+      <section className="relative z-30 bg-primary-950 py-12 sm:py-16 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="relative group p-8 sm:p-16 rounded-[3rem] bg-linear-to-r from-accent-500/10 via-primary-900/40 to-accent-500/10 border border-white/10 overflow-hidden text-center">
+          <div className="relative group p-8 sm:p-16 rounded-[3rem] border border-white/10 overflow-hidden text-center">
             {/* Background elements */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(198,153,99,0.1)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+            <Image
+              src={track}
+              alt=""
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover transition-transform duration-1000 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-primary-950/75" />
 
             <div className="relative z-10 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-500/10 border border-accent-500/20 rounded-full text-accent-400 text-[10px] font-black uppercase tracking-[0.3em]">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-950/60 border border-accent-500/20 rounded-full text-accent-400 text-xs font-bold uppercase tracking-[0.3em]">
                 <Compass className="h-4 w-4" />
                 Local Neighborhood
               </div>
               
-              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[0.9]">
+              <h2 className="font-display text-4xl md:text-5xl font-medium text-white leading-tight">
                 More Than <br />
-                <span className="text-accent-400 italic font-light">Just A Stay.</span>
+                <span className="text-accent-400 italic">Just A Stay.</span>
               </h2>
               
-              <p className="text-primary-300 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+              <p className="text-primary-100 text-lg max-w-2xl mx-auto leading-relaxed">
                 From heritage toy train treks to secret mountain tunnels, 
                 explore our curated local guides.
               </p>
@@ -379,15 +413,15 @@ export default function Home({ reviews }) {
       </section>
 
       {reviews && (
-        <div className="relative z-30 bg-primary-950 py-24 px-4">{reviews}</div>
+        <div className="relative z-30 bg-primary-950 py-16 sm:py-24 px-4">{reviews}</div>
       )}
 
       {/* FAQ Section */}
-      <section className="relative z-30 bg-primary-950 py-32 px-4 border-t border-white/5">
+      <section className="relative z-30 bg-primary-950 py-16 sm:py-24 px-4 border-t border-white/5">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl text-white font-medium mb-4">Frequently Asked Questions</h2>
-            <p className="text-primary-400 font-light italic">Everything you need to know about your stay.</p>
+            <h2 className="font-display text-3xl md:text-5xl text-white font-medium mb-4">Frequently Asked Questions</h2>
+            <p className="text-primary-300 italic">Everything you need to know about your stay.</p>
           </div>
 
           <div className="space-y-4">
@@ -421,7 +455,7 @@ export default function Home({ reviews }) {
           {/* WhatsApp Support Section */}
           <div className="mt-20 text-center animate-in fade-in slide-in-from-bottom-6 duration-1000">
             <div className="h-px w-24 bg-linear-to-r from-transparent via-accent-500/30 to-transparent mx-auto mb-8" />
-            <p className="text-primary-300 text-lg font-light mb-6">Still have more questions?</p>
+            <p className="text-primary-300 text-lg mb-6">Still have more questions?</p>
             <Link
               href="https://wa.me/919906039157?text=i%20have%20a%20query%20regarding"
               target="_blank"
@@ -433,9 +467,6 @@ export default function Home({ reviews }) {
           </div>
         </div>
       </section>
-
-      {/* Decorative height-filler */}
-      <div className="relative z-30 h-32 bg-linear-to-t from-primary-950 to-transparent -mt-32 pointer-events-none" />
     </main>
   );
 }
